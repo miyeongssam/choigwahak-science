@@ -3,4 +3,4 @@
 - 요점 2쪽(외우기 → 빈칸 채우기) + 정오 50제(답 · 해설 → 문제)
 - 근거: 비상 통합과학2 96~103쪽 · 여의도고 이준기T PPT 학습지 1~28쪽 · 남고 2학기 기말 기출
 - 원본: 암기 학습지 만들기\00_도구·지침\연습학습지엔진\신재생요점_남고1_8차시.py (W-IS1-26-0162) · 정오 50제 W-IS1-26-0161
-- 다시 만들 때: 원본 PDF를 새로 뽑아 sinjaesaeng-yojeom-jeongo50.pdf를 바꾸고, 쪽 그림 p/NN.jpg(220dpi)와 index.html을 다시 만든다(같은 주소 그대로 · 내년에도 이 폴더)
+- 다시 만들 때: 원본 PDF를 새로 뽑아 sinjaesaeng-yojeom-jeongo50.pdf를 바꾸고, 쪽 그림 p/NN.svg(글자를 선으로 바꾼 벡터 — 휴대폰에서 키워도 선명 · fitz get_svg_image(text_as_path=True))와 index.html을 다시 만든다(같은 주소 그대로 · 내년에도 이 폴더)
