@@ -1,7 +1,7 @@
 /* 최과학 쪽수 찾기 서비스워커
    - 항상 새 파일을 먼저 받아 오고(3초 안에 응답이 없거나 인터넷이 없으면 저장본 사용)
    - 장부(data.js)를 새로 만들었거나 앱을 고쳤으면 VERSION 숫자를 하나 올린다 */
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = "choisci-jjok-" + VERSION;
 const SHELL = ["./", "./index.html", "./data.js", "./install-guide.js", "./install-guide.css", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
