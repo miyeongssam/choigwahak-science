@@ -179,7 +179,7 @@ function render(g){
   grid.style.setProperty('--n',D.days.length);grid.classList.toggle('c4',D.days.length>3&&!D.compact);grid.classList.toggle('cp',!!D.compact);
   const cell=k=>{const ds=k.start?dates(k):null;
     const tg=k.url?`a class="card" href="${k.url}" target="_blank" rel="noopener"`:`button class="card" data-id="${k.id}"`;
-    const op=ds?`<small class="op">${md(ds[0].d)} 개강${k.n?` · ${k.n}회`:''}</small>`:'';
+    const op=ds?`<small class="op">${md(ds[0].d)} 개강${D.compact&&k.ban?` · ${esc(k.ban)}`:k.n?` · ${k.n}회`:''}</small>`:'';
     return `<${tg} style="--c:${k.c}"><div class="subj"><span class="dot"></span><span class="nm">${esc(k.subj)}</span>${op}</div><div class="time">${k.t}<small>~${k.end}</small></div>${!D.compact&&k.ban&&!k.teacher?`<div class="ban">${esc(k.ban)}</div>`:''}<span class="more">강의계획서 ›</span></${k.url?'a':'button'}>`};
   let h=D.days.map(d=>`<div class="dh"><b>${d}</b></div>`).join('');
   if(D.compact){h=D.days.map(day=>{const k=D.cls.find(x=>x.day===day);return `<div class="slot"><div class="dh"><b>${day}</b></div>${k?cell(k):'<div class="empty"></div>'}</div>`}).join('');grid.innerHTML=h;rows.length=0}
