@@ -58,5 +58,4 @@
 | 안내 데스크 키오스크 | [`kiosk/`](kiosk/) | 운영 |
 | 최과학 일정 | [`schedule-calendar/`](schedule-calendar/) | 원장용 |
 | 사이큐브 | [`scicube/`](scicube/) | 수능 통합과학 앱 |
-| 11월 수강료 안내(소개 원장님께) | [`jeongsan-2611/`](jeongsan-2611/) | 학생 이름 가운데 글자 * · 검색 막음 |
 | 옛 플래시카드 | `chem-flashcard/` · `flashcard-app/` · `tonggwa-flashcard/` | 과학 앱으로 옮김 |
