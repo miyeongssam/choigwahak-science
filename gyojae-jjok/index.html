@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3a8a">
+<meta name="description" content="최과학 교재 · 교과서 쪽수 찾기 — 몇 쪽이 어느 단원인지 바로 알려 줘요">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="쪽수 찾기">
+<title>최과학 쪽수 찾기</title>
+<link rel="stylesheet" href="install-guide.css">
+<script src="install-guide.js"></script>
+<script>InstallGuide.init({ appName: '최과학 쪽수 찾기', skip: [], hideDays: 0, bottomOffset: 0 });</script>
+<script src="data.js"></script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#16181d;--muted:#5d6472;--line:#e3e6ee;--accent:#1f3a8a;--accent2:#2F6BFF;--soft:#eef3ff;--warn:#9a3412;--warnbg:#fff4e5;--ok:#166534}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b22;--text:#e8eaf0;--muted:#9aa2b2;--line:#2a2f3a;--accent:#9db6ff;--accent2:#6E9BFF;--soft:#1c2440;--warn:#fdba74;--warnbg:#3a2510;--ok:#86efac}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px 120px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{margin:0;font-size:22px;letter-spacing:-.3px}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;min-width:44px;min-height:44px;font-size:18px;cursor:pointer}
+.ask{display:flex;gap:8px;margin:14px 0 8px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0}
+.ask input{flex:1;min-width:0;font-size:18px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--text);outline:none}
+.ask input:focus{border-color:var(--accent2)}
+.mic{min-width:52px;border:0;border-radius:14px;background:var(--accent2);color:#fff;font-size:22px;cursor:pointer}
+.mic.on{background:#dc2626;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer;min-height:36px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.chip.on{color:#0f1115}}
+.ex{color:var(--muted);font-size:13px;margin:6px 0 2px}
+.ex button{border:0;background:var(--soft);color:var(--accent);border-radius:8px;padding:5px 9px;margin:3px 4px 0 0;font-size:13px;cursor:pointer}
+.say{margin:14px 0 10px;padding:14px 16px;border-radius:16px;background:var(--soft);font-size:16.5px;line-height:1.6}
+.say b{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.card h3{margin:0 0 4px;font-size:15px;color:var(--muted);font-weight:600}
+.path{font-size:17px;font-weight:700;line-height:1.45}
+.path small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
+.role{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:8px;background:var(--soft);color:var(--accent);font-size:13.5px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14.5px}
+td{padding:6px 4px;border-top:1px solid var(--line)}
+td:first-child{color:var(--muted);width:44%}
+td.hit{font-weight:800;color:var(--accent)}
+.tag{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-top:8px}
+.also{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:14px;line-height:1.7}
+.also b{color:var(--text)}
+.gap{background:var(--warnbg);border-color:transparent}
+.gap .path{color:var(--warn)}
+.toc{width:100%;font-size:14px}
+.toc td{padding:7px 4px}
+.toc td:first-child{width:auto;color:var(--text)}
+.toc td:last-child{text-align:right;white-space:nowrap;color:var(--muted)}
+.toc tr.u2 td{font-weight:700;background:var(--soft);color:var(--accent)}
+.toc tr{cursor:pointer}
+.more{color:var(--muted);font-size:13.5px;margin:6px 2px}
+.foot{color:var(--muted);font-size:12.5px;line-height:1.6;margin-top:28px}
+dialog{border:0;border-radius:16px;padding:18px;max-width:420px;width:calc(100% - 32px);background:var(--card);color:var(--text)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog label{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:15px}
+dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+dialog button{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:14px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>📖 쪽수 찾기</h1>
+      <p class="sub">교재 · 교과서 몇 쪽이 어디인지 바로 알려 드려요</p>
+    </div>
+    <button class="iconbtn" id="setBtn" aria-label="설정">⚙️</button>
+  </header>
+
+  <div class="ask">
+    <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="예) 미래엔 통과2 112쪽" aria-label="질문">
+    <button class="mic" id="mic" aria-label="말로 묻기">🎤</button>
+  </div>
+
+  <div class="chips" id="grades"></div>
+  <div class="ex" id="ex">이렇게 물어보세요:
+    <button>미래엔 통합과학2 112쪽</button><button>하이탑 통과1 30쪽</button><button>비상 통과2 산화</button><button>완자 역학과 에너지</button><button>EBS 화학 목차</button>
+  </div>
+
+  <div id="out"></div>
+
+  <p class="foot" id="foot"></p>
+</div>
+
+<dialog id="setDlg">
+  <h2 style="margin:0 0 6px;font-size:18px">설정</h2>
+  <label><input type="checkbox" id="optSpeak"> 🔊 답을 소리로 읽어 주기</label>
+  <label><input type="checkbox" id="optAll"> 안 쓰는 교과서(동아 · 지학사 · 천재 등)도 찾기</label>
+  <div class="row">
+    <button id="howInstall">📲 설치 방법 보기</button>
+    <button id="closeSet">닫기</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+const D = window.JJOK || [];
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const store = { get(k, d){ try { const v = localStorage.getItem('jjok-' + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+                set(k, v){ try { localStorage.setItem('jjok-' + k, JSON.stringify(v)); } catch(e){} } };
+
+/* ---------- 자료 손질 ---------- */
+const FIELDS = [['c','개념 쪽'],['p','문제 쪽'],['h','숙제 범위'],['s','중단원 정리'],['m','중단원 마무리'],['x','중단원 고난도']];
+function ranges(v){ if(!v) return []; return v.split(',').map(t => { const [a,b] = t.split('-').map(Number); return [a, b || a]; }).filter(r => !isNaN(r[0])); }
+D.forEach(r => {
+  r.key = (r.sj === '통합과학' && r.v) ? '통합과학' + r.v : r.sj;          // EBS 통합과학 1 · 2 를 하이탑과 같은 이름으로
+  r.vol = (r.sj === '통합과학') ? '' : r.v;                                   // 하이탑 물 · 화 · 생의 권
+  r.unused = (r.use || '').startsWith('안 씀');
+  r.R = {}; let lo = 1e9, hi = 0;
+  FIELDS.forEach(([f]) => { r.R[f] = ranges(r[f]); r.R[f].forEach(([a,b]) => { lo = Math.min(lo,a); hi = Math.max(hi,b); }); });
+  r.lo = lo; r.hi = hi;
+});
+const grp = r => r.b + '|' + r.key + '|' + r.vol;
+const bookName = r => {
+  const b = r.b.replace(' 교과서',''), t = /교과서/.test(r.b) ? ' 교과서' : '';
+  return b + ' ' + r.key + (r.vol ? ' ' + r.vol : '') + t;
+};
+const pretty = s => String(s || '').replace(/^\d+\.\s*/, '');
+const span = rows => { let lo = 1e9, hi = 0; rows.forEach(r => { lo = Math.min(lo, r.lo); hi = Math.max(hi, r.hi); }); return lo <= hi ? [lo, hi] : null; };
+const fmt = ([a,b]) => a === b ? a + '쪽' : a + '~' + b + '쪽';
+const fmtRaw = v => v.split(',').map(t => t.replace('-', '~')).join(', ') + '쪽';
+
+/* ---------- 학년 단추 ---------- */
+const GRADES = [
+  ['전체', r => true],
+  ['예비고1', r => r.b === 'EBS 개념완성'],
+  ['고1', r => r.b === '하이탑' && /^통합과학/.test(r.key) || /교과서/.test(r.b) && /^통합과학/.test(r.key)],
+  ['고2 1학기', r => (r.b === '하이탑' && /^(물리학|화학|생명과학)$/.test(r.key)) || (r.b === '완자' && /^(물리학|화학|생명과학|지구과학)$/.test(r.key)) || (/교과서/.test(r.b) && /^(물리학|화학)$/.test(r.key))],
+  ['고2 2학기', r => /^(역학과에너지|물질과에너지|세포와물질대사)$/.test(r.key)],
+  ['고3', r => /^(전자기와양자|화학반응의세계|생물의유전)$/.test(r.key)],
+];
+let grade = store.get('grade', '전체');
+function drawGrades(){
+  $('#grades').innerHTML = GRADES.map(([g]) => `<button class="chip${g === grade ? ' on' : ''}" data-g="${esc(g)}">${esc(g)}</button>`).join('');
+}
+$('#grades').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if(!b) return; grade = b.dataset.g; store.set('grade', grade); drawGrades(); run(false); });
+
+/* ---------- 질문 읽기 ---------- */
+const BOOKS = [
+  [/미래\s*[엔인앤]|미래/, '미래엔 교과서'], [/비상/, '비상교육 교과서'], [/천재/, '천재 교과서'], [/동아/, '동아출판 교과서'], [/지학사/, '지학사 교과서'],
+  [/하이\s*탑|high\s*top|하이톱/i, '하이탑'], [/완자/, '완자'], [/e\s*b\s*s|이비에스|개념\s*완성/i, 'EBS 개념완성'],
+];
+const SUBJ = [
+  [/통합\s*과학\s*(1|일)(?!\d)|통과\s*(1|일)(?!\d)/, '통합과학1'], [/통합\s*과학\s*(2|이)(?!\d)|통과\s*(2|이)(?!\d)/, '통합과학2'], [/통합\s*과학|통과/, '통합*'],
+  [/역학/, '역학과에너지'], [/물질과\s*에너지|물질\s*에너지/, '물질과에너지'], [/세포|물질\s*대사/, '세포와물질대사'],
+  [/전자기|양자/, '전자기와양자'], [/화학\s*반응의?\s*세계|화반/, '화학반응의세계'], [/생물의?\s*유전|유전/, '생물의유전'],
+  [/물리/, '물리학'], [/화학/, '화학'], [/생명|생물/, '생명과학'], [/지구|지학/, '지구과학'],
+];
+const STOP = new Set('몇 쪽 페이지 어디 어디야 어디지 어디에 무슨 단원 이번 시험 범위 까지 부터 알려줘 알려 줘 이거 그거 거기 있는 있어 있지 나와 뭐야 뭐지 목차 전체 교재 교과서 책 소단원 중단원 대단원 학생 숙제 개념 문제'.split(' '));
+function parse(text){
+  let s = ' ' + text.replace(/페이지|page|p\./gi, '쪽') + ' ';
+  const q = { book: null, key: null, tong: false, vol: null, page: null, words: [], toc: /목차|전체|차례/.test(text) };
+  for (const [re, b] of BOOKS) { const m = s.match(re); if (m) { q.book = b; s = s.replace(m[0], ' '); break; } }
+  for (const [re, k] of SUBJ) { const m = s.match(re); if (m) { if (k === '통합*') q.tong = true; else q.key = k; s = s.replace(m[0], ' '); break; } }
+  const vm = s.match(/([1-3])\s*권/); if (vm) { q.vol = vm[1] + '권'; s = s.replace(vm[0], ' '); }
+  const pm = s.match(/(\d{1,3})\s*쪽/) || s.match(/(?:^|\D)(\d{1,3})(?!\d)/);
+  if (pm) { q.page = +pm[1]; s = s.replace(pm[0], ' '); }
+  s.replace(/[?!.,~·]/g, ' ').split(/\s+/).forEach(w => {
+    w = w.replace(/(이야|이지|이에요|예요|에서|부터|까지|은|는|이|가|을|를|에|의|도|야|지)$/, '');
+    if (w.length >= 2 && !STOP.has(w) && !/^\d+$/.test(w)) q.words.push(w);
+  });
+  return q;
+}
+
+/* ---------- 찾기 ---------- */
+const showAll = () => store.get('all', false);
+function pool(q){
+  const g = GRADES.find(x => x[0] === grade) || GRADES[0];
+  const base = D.filter(r => (!q.book || r.b === q.book) && (!q.key || r.key === q.key) && (!q.tong || /^통합과학/.test(r.key))
+    && (!q.vol || r.vol === q.vol) && (!r.unused || showAll() || (q.book && /천재|동아|지학사/.test(q.book))));
+  const narrowed = base.filter(g[1]);
+  return narrowed.length ? narrowed : base;          // 학년 단추와 안 맞으면 학년은 무시
+}
+function hitsAt(r, n){ return FIELDS.filter(([f]) => r.R[f].some(([a,b]) => a <= n && n <= b)).map(([f,l]) => ({ f, l })); }
+function sameUnit(r){ return D.filter(o => grp(o) === grp(r) && o.u2 === r.u2 && o.u1 === r.u1); }
+function sameBig(r){ return D.filter(o => grp(o) === grp(r) && o.u1 === r.u1); }
+function others(r){
+  return D.filter(o => o !== r && o.key === r.key && o.u3 === r.u3 && o.b !== r.b && !o.unused)
+          .sort((a,b) => (/교과서/.test(a.b) ? 1 : 0) - (/교과서/.test(b.b) ? 1 : 0));
+}
+function wordMatch(r, w){
+  const z = x => String(x || '').replace(/\s+/g, '');
+  return [r.u1, r.u2, r.u3, r.kw].some(x => z(x).includes(w));
+}
+
+/* ---------- 말로 바꾸기 ---------- */
+const ROMAN = {'Ⅰ':'1','Ⅱ':'2','Ⅲ':'3','Ⅳ':'4','Ⅴ':'5','Ⅵ':'6'};
+const spoken = s => String(s).replace(/[ⅠⅡⅢⅣⅤⅥ]/g, c => ROMAN[c] + '단원 ').replace(/~/g, '에서 ').replace(/·/g, ',');
+
+function cardHit(r, n, hits){
+  const u = span(sameUnit(r)), big = span(sameBig(r));
+  const rows = FIELDS.filter(([f]) => r[f]).map(([f,l]) =>
+    `<tr><td>${esc(l)}</td><td class="${hits && hits.some(h => h.f === f) ? 'hit' : ''}">${esc(fmtRaw(r[f]))}</td></tr>`).join('');
+  const oth = others(r).slice(0, 6).map(o => `<b>${esc(bookName(o))}</b> ${esc(fmt([o.lo, o.hi]))}`).join('<br>');
+  return `<div class="card">
+    <h3>${esc(bookName(r))}</h3>
+    <div class="path">${esc(pretty(r.u3) || pretty(r.u2))}<small>${esc(r.u1)} › ${esc(r.u2)}</small></div>
+    ${hits && hits.length ? `<span class="role">${n}쪽 = ${esc(hits.map(h => h.l).join(' · '))}</span>` : ''}
+    <table>${rows}
+      ${u ? `<tr><td>중단원 전체</td><td>${esc(fmt(u))}</td></tr>` : ''}
+      ${big ? `<tr><td>대단원 전체</td><td>${esc(fmt(big))}</td></tr>` : ''}
+    </table>
+    ${oth ? `<div class="also">같은 소단원, 다른 책<br>${oth}</div>` : ''}
+    ${r.use ? `<span class="tag">${esc(r.use)}</span>` : ''}
+  </div>`;
+}
+function cardGap(g, n){
+  const rows = D.filter(r => grp(r) === g);
+  const prev = rows.filter(r => r.hi < n).sort((a,b) => b.hi - a.hi)[0];
+  const next = rows.filter(r => r.lo > n).sort((a,b) => a.lo - b.lo)[0];
+  const name = bookName(rows[0]);
+  let txt = `${name} ${n}쪽은 장부에 아직 없는 쪽이에요.`;
+  if (prev) txt += ` 앞의 「${pretty(prev.u3)}」 단원이 ${prev.hi}쪽에서 끝나고`;
+  if (next) txt += `${prev ? ',' : ''} 다음 「${pretty(next.u3)}」 단원이 ${next.lo}쪽부터 시작해요.`; else if (prev) txt += '요.';
+  if (prev && next && prev.u1 !== next.u1) txt += ` 대단원이 바뀌는 자리라 「${prev.u1}」 대단원 마무리 쪽일 가능성이 커요.`;
+  else if (prev && next) txt += ` 그 사이는 중단원 정리 · 탐구 쪽일 가능성이 커요.`;
+  txt += ' 책에서 한 번 확인해 주세요.';
+  const html = `<div class="card gap"><h3>${esc(name)}</h3><div class="path">${n}쪽은 장부에 없어요</div>
+    <table>${prev ? `<tr><td>바로 앞</td><td>${esc(pretty(prev.u3))} · ${esc(fmt([prev.lo, prev.hi]))}</td></tr>` : ''}
+    ${next ? `<tr><td>바로 다음</td><td>${esc(pretty(next.u3))} · ${esc(fmt([next.lo, next.hi]))}</td></tr>` : ''}</table>
+    <div class="also">교과서는 지금 소단원 쪽만 적혀 있어서 마무리 · 탐구 쪽이 비어 있어요. 장부를 채우면 여기도 바로 나와요.</div></div>`;
+  return { html, txt, name };
+}
+function tocCard(g){
+  const rows = D.filter(r => grp(r) === g).sort((a,b) => a.lo - b.lo);
+  let last = '', body = '';
+  rows.forEach(r => {
+    const u = r.u1 + ' › ' + r.u2;
+    if (u !== last) { const s = span(sameUnit(r)); body += `<tr class="u2"><td>${esc(u)}</td><td>${s ? esc(fmt(s)) : ''}</td></tr>`; last = u; }
+    body += `<tr data-p="${r.lo}" data-g="${esc(g)}"><td>${esc(pretty(r.u3))}</td><td>${esc(fmt([r.lo, r.hi]))}</td></tr>`;
+  });
+  return `<div class="card"><h3>목차 · ${esc(bookName(rows[0]))}</h3><table class="toc">${body}</table>${rows[0].use ? `<span class="tag">${esc(rows[0].use)}</span>` : ''}</div>`;
+}
+
+/* ---------- 답 만들기 ---------- */
+let lastSpeech = '';
+function answer(text){
+  const q = parse(text), P = pool(q);
+  let html = '', say = '';
+  const groups = [...new Set(P.map(grp))];
+
+  if (!text.trim()) { $('#out').innerHTML = ''; return ''; }
+
+  if (q.page) {
+    const all = P.map(r => ({ r, h: hitsAt(r, q.page) })).filter(x => x.h.length);
+    const byWord = all.filter(x => q.words.length && q.words.every(w => wordMatch(x.r, w)));
+    const found = byWord.length ? byWord : all;      // 남은 낱말이 단원 이름이 아니면 쪽수만으로
+    const hitGroups = new Set(found.map(x => grp(x.r)));
+    if (found.length) {
+      const f = found[0], r = f.r, u = span(sameUnit(r));
+      const head = found.length === 1 || hitGroups.size === 1
+        ? `<b>${esc(bookName(r))} ${q.page}쪽</b>은 「<b>${esc(pretty(r.u3))}</b>」 단원이에요. ${esc(r.u1)} › ${esc(r.u2)}이고, 이 소단원은 <b>${esc(fmt([r.lo, r.hi]))}</b>${u ? `, 중단원은 <b>${esc(fmt(u))}</b>` : ''}이에요.`
+        : (hitGroups.size <= 3 ? `${q.page}쪽은 ${[...hitGroups].map(g => esc(bookName(D.find(x => grp(x) === g)))).join(', ')}에 있어요. 아래에서 골라 보세요.` : `${q.page}쪽은 책 ${hitGroups.size}권에 있어요. 책 이름을 같이 말씀해 주시면 하나로 좁혀 드릴게요.`);
+      say = head.replace(/<[^>]+>/g, '');
+      html += `<div class="say">${head}</div>` + found.slice(0, 12).map(x => cardHit(x.r, q.page, x.h)).join('');
+      if (found.length > 12) html += `<p class="more">그 밖에 ${found.length - 12}곳 더 있어요. 책 이름을 넣어 좁혀 주세요.</p>`;
+    }
+    // 책 · 과목을 콕 집었는데 그 쪽이 비어 있는 책은 앞뒤를 알려 준다
+    const target = (q.book || q.key || q.tong) ? groups.filter(g => !hitGroups.has(g)) : [];
+    if (target.length && target.length <= 4) {
+      const gaps = target.map(g => cardGap(g, q.page));
+      if (!found.length) { say = gaps[0].txt; html = `<div class="say">${esc(gaps[0].txt)}</div>`; }
+      else { const note = ` ${gaps.map(x => x.name).join(', ')}에서는 ${q.page}쪽이 장부에 아직 없어요(아래 앞뒤 단원 참고).`; say += note;
+        html = html.replace('</div>', esc(note) + '</div>'); }
+      html += gaps.map(x => x.html).join('');
+    } else if (!found.length) {
+      say = `${q.page}쪽을 찾지 못했어요. 책 이름과 과목을 같이 말씀해 주세요. 예를 들면 미래엔 통합과학2 ${q.page}쪽처럼요.`;
+      html = `<div class="say">${esc(say)}</div>`;
+    }
+  } else if (q.words.length) {
+    const found = P.filter(r => q.words.every(w => wordMatch(r, w))).sort((a,b) => (a.unused - b.unused) || a.b.localeCompare(b.b) || a.lo - b.lo);
+    if (found.length) {
+      const r = found[0];
+      say = found.length === 1 || new Set(found.map(grp)).size === 1
+        ? `${bookName(r)}에서 「${pretty(r.u3)}」 단원은 ${fmt([r.lo, r.hi])}이에요.`
+        : `「${q.words.join(' ')}」 낱말은 ${found.length}곳에 나와요. 맨 위는 ${bookName(r)} ${fmt([r.lo, r.hi])}이에요.`;
+      html = `<div class="say">${esc(say)}</div>` + found.slice(0, 15).map(x => cardHit(x, null, null)).join('');
+      if (found.length > 15) html += `<p class="more">그 밖에 ${found.length - 15}곳 더 있어요. 책 이름을 넣어 좁혀 주세요.</p>`;
+    } else {
+      say = `「${q.words.join(' ')}」 낱말이 들어간 단원을 찾지 못했어요. 낱말을 짧게 바꿔 보세요.`;
+      html = `<div class="say">${esc(say)}</div>`;
+    }
+  } else if (q.book || q.key || q.tong) {
+    if (groups.length === 0) { say = '그 책은 장부에 없어요.'; html = `<div class="say">${say}</div>`; }
+    else if (groups.length <= 3) {
+      say = groups.length === 1 ? `${bookName(P[0])} 목차예요. 단원을 누르면 자세히 보여 드려요.` : `${groups.length}권 목차예요.`;
+      html = `<div class="say">${esc(say)}</div>` + groups.map(tocCard).join('');
+    } else {
+      const names = groups.map(g => bookName(D.find(r => grp(r) === g)));
+      say = `${names.length}권이 있어요. 과목도 같이 말씀해 주세요.`;
+      html = `<div class="say">${esc(say)}</div><div class="card"><div class="chips">${names.map(n => `<button class="chip" data-q="${esc(n.replace(' 교과서',''))} 목차">${esc(n)}</button>`).join('')}</div></div>`;
+    }
+  } else {
+    say = '책 이름과 쪽수, 또는 단원 낱말로 물어봐 주세요.';
+    html = `<div class="say">${say}</div>`;
+  }
+  $('#out').innerHTML = html;
+  return say;
+}
+
+/* ---------- 읽어 주기 ---------- */
+function speak(t){
+  if (!t || !store.get('speak', true) || !('speechSynthesis' in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(spoken(t));
+    u.lang = 'ko-KR'; u.rate = 1.05;
+    const v = speechSynthesis.getVoices().find(v => /ko/i.test(v.lang)); if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch(e){}
+}
+
+/* ---------- 실행 ---------- */
+let timer = null;
+function run(withVoice){
+  const t = $('#q').value;
+  lastSpeech = answer(t);
+  $('#ex').style.display = t.trim() ? 'none' : '';
+  if (withVoice) speak(lastSpeech);
+  try { history.replaceState(null, '', t.trim() ? '?q=' + encodeURIComponent(t) : location.pathname); } catch(e){}
+}
+$('#q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => run(false), 180); });
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#q').blur(); run(true); } });
+document.addEventListener('click', e => {
+  const ex = e.target.closest('#ex button'); if (ex) { $('#q').value = ex.textContent; run(true); return; }
+  const c = e.target.closest('[data-q]'); if (c) { $('#q').value = c.dataset.q; run(true); return; }
+  const tr = e.target.closest('tr[data-p]');
+  if (tr) { const r = D.find(x => grp(x) === tr.dataset.g); $('#q').value = `${r.b.replace(' 교과서','')} ${r.key}${r.vol ? ' ' + r.vol : ''} ${tr.dataset.p}쪽`; run(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+});
+
+/* ---------- 말로 묻기 ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+if (!SR) { $('#mic').title = '이 브라우저는 말로 묻기를 지원하지 않아요'; }
+$('#mic').addEventListener('click', () => {
+  if (!SR) { $('#out').innerHTML = '<div class="say">이 브라우저에서는 말로 묻기가 안 돼요. 크롬에서 열거나, 키보드의 🎤(받아쓰기)로 말해 주세요.</div>'; return; }
+  if (rec) { rec.stop(); return; }
+  try { speechSynthesis.cancel(); } catch(e){}
+  rec = new SR(); rec.lang = 'ko-KR'; rec.interimResults = true; rec.maxAlternatives = 1;
+  $('#mic').classList.add('on');
+  rec.onresult = e => { const t = [...e.results].map(r => r[0].transcript).join(''); $('#q').value = t; if (e.results[e.results.length - 1].isFinal) run(true); else answer(t); };
+  rec.onerror = e => { if (e.error === 'not-allowed') $('#out').innerHTML = '<div class="say">마이크 사용을 허용해 주세요. 주소창 왼쪽 자물쇠 → 마이크 → 허용.</div>'; };
+  rec.onend = () => { $('#mic').classList.remove('on'); rec = null; };
+  rec.start();
+});
+
+/* ---------- 설정 ---------- */
+$('#setBtn').addEventListener('click', () => { $('#optSpeak').checked = store.get('speak', true); $('#optAll').checked = showAll(); $('#setDlg').showModal(); });
+$('#closeSet').addEventListener('click', () => $('#setDlg').close());
+$('#optSpeak').addEventListener('change', e => { store.set('speak', e.target.checked); if (!e.target.checked) try { speechSynthesis.cancel(); } catch(_){} });
+$('#optAll').addEventListener('change', e => { store.set('all', e.target.checked); run(false); });
+$('#howInstall').addEventListener('click', () => { $('#setDlg').close(); InstallGuide.help(); });
+
+const books = new Set(D.filter(r => !r.unused).map(grp)).size;
+$('#foot').innerHTML = `장부: 교재 · 교과서 ${books}권, 소단원 ${D.length}줄 (최근 확인 ${esc(window.JJOK_DATE || '')})<br>교과서(미래엔 · 비상 등)는 소단원 쪽만 있어요. 마무리 · 탐구 쪽은 장부를 채우는 대로 나와요.`;
+
+drawGrades();
+const q0 = new URLSearchParams(location.search).get('q');
+if (q0) { $('#q').value = q0; run(false); }
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>

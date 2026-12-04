@@ -39,6 +39,7 @@
 
 | 자료 | 폴더 · 레포 | 비고 |
 |---|---|---|
+| 쪽수 찾기 — 교재 · 교과서 몇 쪽이 어느 단원인지 (말로 묻기 · 읽어 주기, 원장용) | [`gyojae-jjok/`](gyojae-jjok/) | 자료: 00_학원데이터 교재쪽수.csv · 2026-12-05 |
 | 온도-평형상수 탐구 | [`chem-equilibrium/`](chem-equilibrium/) | 과학 앱에도 있음 |
 | N₂O₄ ⇌ 2NO₂ 평형 시뮬레이터 | [`n2o4-equilibrium/`](n2o4-equilibrium/) | 과학 앱에도 있음 |
 | 인터랙티브 주기율표 | 레포 `choisci-periodic-table` | 다른 레포 |
