@@ -60,5 +60,6 @@
 | 최과학 일정 | [`schedule-calendar/`](schedule-calendar/) | 원장용 |
 | 2027 겨울 예비고2 시간표 (반 누르면 학원 앱 강의계획서) | [`sigan-yebi2-2027-winter/`](sigan-yebi2-2027-winter/) | 학부모 안내 · 2026-12-04 |
 | 2027 겨울 예비고3 시간표 (반 누르면 학원 앱 강의계획서) | [`sigan-yebi3-2027-winter/`](sigan-yebi3-2027-winter/) | 학부모 안내 · 2026-12-04 |
+| 시즌 시간표 템플릿 — `season.json` 한 파일 → 학년별 웹 시간표 · 그림 · 카톡 문구 (웹 비공개) | [`_season-template/`](_season-template/) | 다음 시즌용 · 2026-12-05 |
 | 사이큐브 | [`scicube/`](scicube/) | 수능 통합과학 앱 |
 | 옛 플래시카드 | `chem-flashcard/` · `flashcard-app/` · `tonggwa-flashcard/` | 과학 앱으로 옮김 |
