@@ -25,23 +25,25 @@ h1{font-size:clamp(21px,5.6vw,40px);line-height:1.15;letter-spacing:-.02em;margi
 .tabs{display:flex;gap:8px;margin-bottom:22px}
 .tab{font:inherit;font-weight:700;padding:10px 20px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
 .tab[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
-.day h2{font-size:15px;margin:0 0 8px;color:var(--sub);font-weight:600}
-.day h2 b{color:var(--ink);font-size:20px;margin-right:6px}
-.cards{display:grid;gap:10px}
-.card{all:unset;box-sizing:border-box;display:block;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 2px 8px rgba(17,17,17,.04);transition:border-color .15s,transform .15s}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:stretch}
+.dh{text-align:center;font-size:20px;font-weight:800;padding-bottom:2px}
+.empty{background:var(--soft);border-radius:16px;opacity:.6}
+.card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 2px 8px rgba(17,17,17,.04);transition:border-color .15s,transform .15s}
+.time{font-size:22px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;line-height:1.2}
+.end{font-size:14px;font-weight:600;color:var(--sub)}
+.subj{display:flex;align-items:baseline;gap:6px;font-weight:700;font-size:17px;margin-top:8px;line-height:1.3}
+.subj .dot{transform:translateY(-2px)}
+.card>.ban{color:var(--sub);font-weight:500;font-size:14px;margin-top:2px}
+.meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.more{display:block;margin-top:auto;padding-top:10px;font-size:13px;font-weight:700;color:var(--blue)}
+@media(max-width:699px){.grid{gap:5px}.dh{font-size:16px}.empty{border-radius:10px}.card{padding:9px 7px;border-radius:12px;border-width:1.5px}.time{font-size:16px}.end{font-size:11px}.subj{font-size:13px;gap:4px;margin-top:6px}.subj .dot{width:7px;height:7px;transform:translateY(-1px)}.card>.ban{font-size:11.5px}.meta{gap:3px;margin-top:6px}.pill{font-size:10px;padding:1px 4px;letter-spacing:-.02em}.more{display:none}}
 .card:hover,.card:focus-visible{border-color:var(--blue)}
 .card:active{transform:scale(.98)}
-.time{font-size:22px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
-.time small{font-size:14px;font-weight:600;color:var(--sub);margin-left:2px}
-.subj{display:flex;align-items:center;gap:7px;font-weight:700;font-size:17px;margin-top:6px}
 .dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c)}
 .ban{color:var(--sub);font-weight:500;font-size:14px}
 .subj .ban{font-size:15px;margin-left:2px}
-.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--pale);color:var(--blue);white-space:nowrap}
 .pill.g{background:var(--soft);color:var(--sub)}
-.more{display:block;margin-top:10px;font-size:13px;font-weight:700;color:var(--blue)}
 .foot{width:fit-content;max-width:100%;margin-top:28px;background:var(--soft);border-radius:16px;padding:18px 20px}
 .foot h3{margin:0 0 8px;font-size:17px}
 .foot ul{margin:0;padding-left:18px;color:var(--ink)}
@@ -82,6 +84,7 @@ td.p{white-space:nowrap;color:var(--sub)}
 .note{margin-top:14px;font-size:14px;color:var(--sub)}
 td .sm{display:none;font-size:12px;color:var(--sub);margin-top:2px}
 @media(max-width:600px){table{font-size:14px}th,td{padding:8px 7px}.w{display:none}td .sm{display:block}}
+@media(max-width:699px){.pill{font-size:10px;padding:1px 5px;letter-spacing:-.02em}.meta{gap:3px}}
 </style>
 
 <div class="wrap">
@@ -125,17 +128,17 @@ gen:{books:['완자 생물의 유전','자체 교재: 학교 기출 · 모의고
 /* start: [y,m,d], n: 수업 횟수, off: 휴강 날짜 {'2-7':'설명'} */
 const G={
 g2:{days:['금','토','일'],cls:[
- {id:'phy-fri',url:'https://app.choisci.com/course/go2-physics',day:'금',t:'12:00',end:'15:30',subj:'물리학',ban:'금요반',c:C.phy,p:'phy',start:[2027,1,1],n:9,lines:['12:00 수업 · 시험 포함 15:30 끝','3월부터 월 19:00로 이어집니다']},
- {id:'chem-fri',url:'https://app.choisci.com/course/go2-chemistry',day:'금',t:'18:30',end:'22:00',subj:'화학',ban:'금요반',c:C.chem,p:'chem',start:[2027,1,1],n:9,lines:['18:30 테스트 · 19:00 수업']},
- {id:'chem-sat',url:'https://app.choisci.com/course/go2-chemistry',day:'토',t:'12:00',end:'15:30',subj:'화학',ban:'토요반',c:C.chem,p:'chem',start:[2027,1,2],n:9,lines:['12:00 수업 · 시험 포함 15:30 끝','설 연휴(2/6)에도 정상 수업']},
- {id:'bio-sun',url:'https://app.choisci.com/course/go2-biology',day:'일',t:'14:00',end:'17:30',subj:'생명과학',ban:'일요반',c:C.bio,p:'bio',start:[2027,1,3],n:8,off:{'2-7':'설 당일 휴강'}},
- {id:'phy-sun',url:'https://app.choisci.com/course/go2-physics',day:'일',t:'18:00',end:'21:30',subj:'물리학',ban:'일요반',c:C.phy,p:'phy',start:[2027,1,3],n:9,swap:{'2-7':'설 당일 휴강 → 2/5(금) 금요반 수업 참여, 못 오면 원격 자습'}}
+ {id:'phy-fri',row:'a',url:'https://app.choisci.com/course/go2-physics',day:'금',t:'12:00',end:'15:30',subj:'물리학',ban:'금요반',c:C.phy,p:'phy',start:[2027,1,1],n:9,lines:['12:00 수업 · 시험 포함 15:30 끝','3월부터 월 19:00로 이어집니다']},
+ {id:'chem-fri',row:'c',url:'https://app.choisci.com/course/go2-chemistry',day:'금',t:'18:30',end:'22:00',subj:'화학',ban:'금요반',c:C.chem,p:'chem',start:[2027,1,1],n:9,lines:['18:30 테스트 · 19:00 수업']},
+ {id:'chem-sat',row:'a',url:'https://app.choisci.com/course/go2-chemistry',day:'토',t:'12:00',end:'15:30',subj:'화학',ban:'토요반',c:C.chem,p:'chem',start:[2027,1,2],n:9,lines:['12:00 수업 · 시험 포함 15:30 끝','설 연휴(2/6)에도 정상 수업']},
+ {id:'bio-sun',row:'b',url:'https://app.choisci.com/course/go2-biology',day:'일',t:'14:00',end:'17:30',subj:'생명과학',ban:'일요반',c:C.bio,p:'bio',start:[2027,1,3],n:8,off:{'2-7':'설 당일 휴강'}},
+ {id:'phy-sun',row:'c',url:'https://app.choisci.com/course/go2-physics',day:'일',t:'18:00',end:'21:30',subj:'물리학',ban:'일요반',c:C.phy,p:'phy',start:[2027,1,3],n:9,swap:{'2-7':'설 당일 휴강 → 2/5(금) 금요반 수업 참여, 못 오면 원격 자습'}}
 ],foot:['물리학 · 화학 · 생명과학 주 1회 수업','신청 8명 이상인 반만 개강합니다.'],ex:'예) 김OO / 여의도고 / 화학 금요반, 물리학 일요반'},
 g3:{days:['월','목','금','토'],cls:[
- {id:'em-mon',url:'https://app.choisci.com/course/go3-physics',day:'월',t:'15:15',end:'18:45',subj:'전자기와 양자',c:C.phy,p:'em',start:[2026,12,28],n:9},
- {id:'gen-thu',url:'https://app.choisci.com/course/go3-biology',day:'목',t:'16:15',end:'19:45',subj:'생물의 유전',c:C.bio,p:'gen',start:[2026,12,31],n:9},
- {id:'tong-fri',url:'https://app.choisci.com/course/go3-suneung',day:'금',t:'15:15',end:'18:45',subj:'수능 통합과학',ban:'3개월 완성반',c:C.tong,p:'tong',tag:'신설',start:[2027,1,1],n:13,lines:['3월 학평까지 13회']},
- {id:'rx-sat',url:'https://app.choisci.com/course/go3-chemistry',day:'토',t:'18:00',end:'21:30',subj:'화학 반응의 세계',c:C.chem,p:'rx',start:[2026,12,26],n:10,lines:['7월부터 같은 시간에 수능 통합과학으로 이어집니다']}
+ {id:'em-mon',row:'a',url:'https://app.choisci.com/course/go3-physics',day:'월',t:'15:15',end:'18:45',subj:'전자기와 양자',c:C.phy,p:'em',start:[2026,12,28],n:9},
+ {id:'gen-thu',row:'a',url:'https://app.choisci.com/course/go3-biology',day:'목',t:'16:15',end:'19:45',subj:'생물의 유전',c:C.bio,p:'gen',start:[2026,12,31],n:9},
+ {id:'tong-fri',row:'a',url:'https://app.choisci.com/course/go3-suneung',day:'금',t:'15:15',end:'18:45',subj:'수능 통합과학',ban:'3개월 완성반',c:C.tong,p:'tong',tag:'신설',start:[2027,1,1],n:13,lines:['3월 학평까지 13회']},
+ {id:'rx-sat',row:'c',url:'https://app.choisci.com/course/go3-chemistry',day:'토',t:'18:00',end:'21:30',subj:'화학 반응의 세계',c:C.chem,p:'rx',start:[2026,12,26],n:10,lines:['7월부터 같은 시간에 수능 통합과학으로 이어집니다']}
 ],foot:['신청 8명 이상인 반만 개강합니다.'],ex:'예) 김OO / 여의도여고 / 화학 반응의 세계, 수능 통합과학'}
 };
 const W='일월화수목금토';
@@ -152,17 +155,17 @@ function render(g){
   cur=g;const D=G[g];
   
   const grid=document.getElementById('grid');
-  grid.style.setProperty('--n',window.innerWidth<700?1:D.days.length);
-  grid.innerHTML=D.days.map(day=>`<section class="day"><h2><b>${day}</b>요일</h2><div class="cards">${
-    D.cls.filter(k=>k.day===day).sort((a,b)=>a.t.localeCompare(b.t)).map(k=>{
-      const ds=k.start?dates(k):null;
-      const tg=k.url?`a class="card" href="${k.url}" target="_blank" rel="noopener"`:`button class="card" data-id="${k.id}"`;
-      return `<${tg} style="--c:${k.c}">
-        <div class="time">${k.t}<small>~${k.end}</small></div>
-        <div class="subj"><span class="dot"></span>${esc(k.subj)}${k.ban&&!k.teacher?`<span class="ban">${esc(k.ban)}</span>`:''}</div>
-        
-        <div class="meta">${ds?`<span class="pill">${md(ds[0].d)} 개강</span><span class="pill g">${k.n}회</span>`:''}${k.tag?`<span class="pill">${k.tag}</span>`:''}</div>
-        <span class="more">강의계획서 보기 ›</span></${k.url?'a':'button'}>`}).join('')}</div></section>`).join('');
+  const rows=[...new Set(D.cls.map(k=>k.row))].sort();
+  grid.style.setProperty('--n',D.days.length);
+  const cell=k=>{const ds=k.start?dates(k):null;
+    const tg=k.url?`a class="card" href="${k.url}" target="_blank" rel="noopener"`:`button class="card" data-id="${k.id}"`;
+    return `<${tg} style="--c:${k.c}"><div class="time">${k.t}</div><div class="end">~${k.end}</div>
+      <div class="subj"><span class="dot"></span><span>${esc(k.subj)}</span></div>${k.ban&&!k.teacher?`<div class="ban">${esc(k.ban)}</div>`:''}
+      <div class="meta">${ds?`<span class="pill">${md(ds[0].d)} 개강</span><span class="pill g">${k.n}회</span>`:''}${k.tag?`<span class="pill">${k.tag}</span>`:''}</div>
+      <span class="more">강의계획서 ›</span></${k.url?'a':'button'}>`};
+  let h=D.days.map(d=>`<div class="dh"><b>${d}</b></div>`).join('');
+  rows.forEach(r=>D.days.forEach(day=>{const k=D.cls.find(x=>x.day===day&&x.row===r);h+=k?cell(k):'<div class="empty"></div>'}));
+  grid.innerHTML=h;
   const f=document.getElementById('foot');
   f.innerHTML=`<h3>수강 신청</h3><ul>${D.foot.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="line">카톡으로 「이름 / 학교 / 과목 · 반 / 학생 전화번호 / 학부모 전화번호」</div><div class="ex">${esc(D.ex)}</div><a class="kakao" href="https://pf.kakao.com/_ximxdfG/chat" target="_blank" rel="noopener">카톡으로 신청하기 ›</a>`;
   grid.querySelectorAll('button.card').forEach(b=>b.onclick=()=>open(b.dataset.id));
@@ -191,7 +194,7 @@ function close(){sheet.hidden=true;dim.hidden=true;document.body.style.overflow=
 dim.onclick=close;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)close()});
 let rw=window.innerWidth<700;
-window.addEventListener('resize',()=>{const n=window.innerWidth<700;if(n!==rw){rw=n;render(cur)}});
+
 render(ONLY);
 }
 </script>
