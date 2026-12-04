@@ -64,6 +64,8 @@ td.hit{font-weight:800;color:var(--accent)}
 .foot{color:var(--muted);font-size:12.5px;line-height:1.6;margin-top:28px}
 dialog{border:0;border-radius:16px;padding:18px;max-width:420px;width:calc(100% - 32px);background:var(--card);color:var(--text)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog select,dialog input[type=range]{width:100%;font-size:15px;min-height:40px}
+dialog select{padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text)}
 dialog label{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:15px}
 dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
 dialog button{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:14px;cursor:pointer}
@@ -97,6 +99,14 @@ dialog button{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid
 <dialog id="setDlg">
   <h2 style="margin:0 0 6px;font-size:18px">설정</h2>
   <label><input type="checkbox" id="optSpeak"> 🔊 답을 소리로 읽어 주기</label>
+  <div class="voice">
+    <div style="font-size:14px;color:var(--muted);margin:4px 0">🗣️ 목소리</div>
+    <select id="optVoice" aria-label="목소리"></select>
+    <div style="font-size:14px;color:var(--muted);margin:10px 0 2px">말 빠르기 <b id="rateVal"></b></div>
+    <input type="range" id="optRate" min="0.7" max="1.5" step="0.05" aria-label="말 빠르기">
+    <button id="tryVoice" style="margin-top:6px">▶ 미리 듣기</button>
+    <p id="voiceNote" style="font-size:12.5px;color:var(--muted);margin:6px 0 0;line-height:1.5"></p>
+  </div>
   <label><input type="checkbox" id="optAll"> 안 쓰는 교과서(동아 · 지학사 · 천재 등)도 찾기</label>
   <div class="row">
     <button id="howInstall">📲 설치 방법 보기</button>
@@ -313,13 +323,37 @@ function answer(text){
 }
 
 /* ---------- 읽어 주기 ---------- */
+function koVoices(){
+  try { return speechSynthesis.getVoices().filter(v => /^ko/i.test(v.lang) || /korean|한국/i.test(v.name)); } catch(e){ return []; }
+}
+function pickVoice(){
+  const vs = koVoices(), want = store.get('voice', '');
+  return vs.find(v => v.voiceURI === want) || vs.find(v => /natural|online/i.test(v.name)) || vs[0] || null;
+}
+function voiceLabel(v){
+  const n = v.name.replace(/^Microsoft\s+/, '').replace(/\s*-\s*Korean.*$/i, '').replace(/\s*\(.*?\)/g, '');
+  const tags = [];
+  if (/natural|online|enhanced|premium|고음질/i.test(v.name)) tags.push('자연스러움');
+  if (!v.localService) tags.push('인터넷 필요');
+  return n + (tags.length ? ' · ' + tags.join(' · ') : '');
+}
+function fillVoices(){
+  const sel = $('#optVoice'); if (!sel) return;
+  const vs = koVoices(), cur = pickVoice();
+  sel.innerHTML = vs.length ? vs.map((v, i) => `<option value="${esc(v.voiceURI)}"${cur && v.voiceURI === cur.voiceURI ? ' selected' : ''}>${i + 1}. ${esc(voiceLabel(v))}</option>`).join('')
+                            : '<option value="">이 기기에 한국어 목소리가 없어요</option>';
+  $('#voiceNote').textContent = vs.length <= 1
+    ? '이 기기에는 한국어 목소리가 ' + vs.length + '개예요. PC는 엣지로 열면, 아이폰은 설정 › 손쉬운 사용 › 읽기 및 말하기 › 음성 › 한국어에서 목소리를 받으면 더 생겨요.'
+    : '이 기기에서 고를 수 있는 한국어 목소리 ' + vs.length + '개예요. 고른 목소리는 이 기기에서 계속 써요.';
+}
+try { speechSynthesis.onvoiceschanged = fillVoices; } catch(e){}
 function speak(t){
   if (!t || !store.get('speak', true) || !('speechSynthesis' in window)) return;
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(spoken(t));
-    u.lang = 'ko-KR'; u.rate = 1.05;
-    const v = speechSynthesis.getVoices().find(v => /ko/i.test(v.lang)); if (v) u.voice = v;
+    u.lang = 'ko-KR'; u.rate = store.get('rate', 1.05);
+    const v = pickVoice(); if (v) u.voice = v;
     speechSynthesis.speak(u);
   } catch(e){}
 }
@@ -359,7 +393,11 @@ $('#mic').addEventListener('click', () => {
 });
 
 /* ---------- 설정 ---------- */
-$('#setBtn').addEventListener('click', () => { $('#optSpeak').checked = store.get('speak', true); $('#optAll').checked = showAll(); $('#setDlg').showModal(); });
+$('#optVoice').addEventListener('change', e => { store.set('voice', e.target.value); speakNow('안녕하세요, 이 목소리로 읽어 드릴게요.'); });
+$('#optRate').addEventListener('input', e => { store.set('rate', +e.target.value); $('#rateVal').textContent = (+e.target.value).toFixed(2) + '배'; });
+$('#tryVoice').addEventListener('click', () => speakNow('미래엔 통합과학2 112쪽은 에너지 효율과 신재생 에너지 단원이에요.'));
+function speakNow(t){ const was = store.get('speak', true); store.set('speak', true); speak(t); store.set('speak', was); }
+$('#setBtn').addEventListener('click', () => { fillVoices(); const r = store.get('rate', 1.05); $('#optRate').value = r; $('#rateVal').textContent = r.toFixed(2) + '배'; $('#optSpeak').checked = store.get('speak', true); $('#optAll').checked = showAll(); $('#setDlg').showModal(); });
 $('#closeSet').addEventListener('click', () => $('#setDlg').close());
 $('#optSpeak').addEventListener('change', e => { store.set('speak', e.target.checked); if (!e.target.checked) try { speechSynthesis.cancel(); } catch(_){} });
 $('#optAll').addEventListener('change', e => { store.set('all', e.target.checked); run(false); });
