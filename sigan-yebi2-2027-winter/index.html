@@ -106,6 +106,7 @@ td .sm{display:none;font-size:12px;color:var(--sub);margin-top:2px}
 .cp .subj{font-size:16.5px;gap:5px}.cp .subj .op{font-size:12px}.cp .time{font-size:18px;margin-top:6px}.cp .time small{font-size:12.5px}}
 @media(max-width:380px){.cp .subj{font-size:15px}.cp .subj .op{font-size:11px}}
 .subj .op{flex-basis:100%;padding-left:0}
+@media(max-width:699px){.cp .card>.ban{font-size:13px}}
 </style>
 
 <div class="wrap">
@@ -181,7 +182,7 @@ function render(g){
   const cell=k=>{const ds=k.start?dates(k):null;
     const tg=k.url?`a class="card" href="${k.url}" target="_blank" rel="noopener"`:`button class="card" data-id="${k.id}"`;
     const op=ds?`<small class="op">${md(ds[0].d)} 개강${D.compact&&k.ban?` · ${esc(k.ban)}`:k.n?` · ${k.n}회`:''}</small>`:'';
-    return `<${tg} style="--c:${k.c}"><div class="subj"><span class="dot"></span><span class="nm">${esc(k.subj)}</span>${op}</div><div class="time">${k.t}<small>~${k.end}</small></div>${!D.compact&&k.ban&&!k.teacher?`<div class="ban">${esc(k.ban)}</div>`:''}<span class="more">강의계획서 ›</span></${k.url?'a':'button'}>`};
+    return `<${tg} style="--c:${k.c}"><div class="subj"><span class="dot"></span><span class="nm">${esc(k.subj)}</span>${op}</div><div class="time">${k.t}<small>~${k.end}</small></div>${D.compact?`<div class="ban">${k.day}요반</div>`:k.ban&&!k.teacher?`<div class="ban">${esc(k.ban)}</div>`:''}<span class="more">강의계획서 ›</span></${k.url?'a':'button'}>`};
   let h=D.days.map(d=>`<div class="dh"><b>${d}</b></div>`).join('');
   if(D.compact){h=D.days.map(day=>{const k=D.cls.find(x=>x.day===day);return `<div class="slot"><div class="dh"><b>${day}</b></div>${k?cell(k):'<div class="empty"></div>'}</div>`}).join('');grid.innerHTML=h;rows.length=0}
   if(!D.compact)rows.forEach(r=>D.days.forEach(day=>{const k=D.cls.find(x=>x.day===day&&x.row===r);h+=k?cell(k):'<div class="empty"></div>'}));
