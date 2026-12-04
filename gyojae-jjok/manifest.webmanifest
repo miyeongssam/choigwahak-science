@@ -1,0 +1,18 @@
+{
+  "id": "/choigwahak-science/gyojae-jjok/?app=gyojae-jjok",
+  "name": "최과학 쪽수 찾기",
+  "short_name": "쪽수 찾기",
+  "description": "교재 · 교과서 몇 쪽이 어느 단원인지 바로 알려 주는 최과학 앱 — 말로 묻고 소리로 들어요",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f7fb",
+  "theme_color": "#1f3a8a",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
