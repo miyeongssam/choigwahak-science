@@ -85,6 +85,7 @@ td.p{white-space:nowrap;color:var(--sub)}
 td .sm{display:none;font-size:12px;color:var(--sub);margin-top:2px}
 @media(max-width:600px){table{font-size:14px}th,td{padding:8px 7px}.w{display:none}td .sm{display:block}}
 @media(max-width:699px){.pill{font-size:10px;padding:1px 5px;letter-spacing:-.02em}.meta{gap:3px}}
+@media(max-width:699px){.c4 .card{padding:8px 6px}.c4 .time{font-size:15px}.c4 .subj{font-size:12px;gap:3px;letter-spacing:-.03em}.c4 .subj .dot{width:6px;height:6px}.c4 .card>.ban{font-size:10.5px;letter-spacing:-.03em}.c4 .pill{font-size:9.5px;padding:1px 4px}}
 </style>
 
 <div class="wrap">
@@ -138,7 +139,7 @@ g3:{days:['월','목','금','토'],cls:[
  {id:'em-mon',row:'a',url:'https://app.choisci.com/course/go3-physics',day:'월',t:'15:15',end:'18:45',subj:'전자기와 양자',c:C.phy,p:'em',start:[2026,12,28],n:9},
  {id:'gen-thu',row:'a',url:'https://app.choisci.com/course/go3-biology',day:'목',t:'16:15',end:'19:45',subj:'생물의 유전',c:C.bio,p:'gen',start:[2026,12,31],n:9},
  {id:'tong-fri',row:'a',url:'https://app.choisci.com/course/go3-suneung',day:'금',t:'15:15',end:'18:45',subj:'수능 통합과학',ban:'3개월 완성반',c:C.tong,p:'tong',tag:'신설',start:[2027,1,1],n:13,lines:['3월 학평까지 13회']},
- {id:'rx-sat',row:'c',url:'https://app.choisci.com/course/go3-chemistry',day:'토',t:'18:00',end:'21:30',subj:'화학 반응의 세계',c:C.chem,p:'rx',start:[2026,12,26],n:10,lines:['7월부터 같은 시간에 수능 통합과학으로 이어집니다']}
+ {id:'rx-sat',row:'a',url:'https://app.choisci.com/course/go3-chemistry',day:'토',t:'18:00',end:'21:30',subj:'화학 반응의 세계',c:C.chem,p:'rx',start:[2026,12,26],n:10,lines:['7월부터 같은 시간에 수능 통합과학으로 이어집니다']}
 ],foot:['신청 8명 이상인 반만 개강합니다.'],ex:'예) 김OO / 여의도여고 / 화학 반응의 세계, 수능 통합과학'}
 };
 const W='일월화수목금토';
@@ -156,7 +157,7 @@ function render(g){
   
   const grid=document.getElementById('grid');
   const rows=[...new Set(D.cls.map(k=>k.row))].sort();
-  grid.style.setProperty('--n',D.days.length);
+  grid.style.setProperty('--n',D.days.length);grid.classList.toggle('c4',D.days.length>3);
   const cell=k=>{const ds=k.start?dates(k):null;
     const tg=k.url?`a class="card" href="${k.url}" target="_blank" rel="noopener"`:`button class="card" data-id="${k.id}"`;
     return `<${tg} style="--c:${k.c}"><div class="time">${k.t}</div><div class="end">~${k.end}</div>
