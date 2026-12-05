@@ -116,7 +116,7 @@ def to_web(S, g):
 
 def kakao_text(S, g):
     url = BASE_URL + g["folder"] + "/"
-    t = [f'{S["season"]} {g["label"]} 시간표를 보내 드립니다.', S["lead"], url,
+    t = [" ".join(x for x in (S["season"], S.get("kind", ""), g["label"], "시간표를") if x) + " 보내 드립니다.", S["lead"], url,
          f'신청은 카톡으로 「이름 / 학교 / 과목 · 반」 보내 주세요. {S["minOpen"]}명 이상인 반만 개강합니다.']
     if S.get("deadline"): t.append(f'신청 마감 {S["deadline"]}')
     return "\n".join(t) + "\n"
@@ -144,8 +144,9 @@ def main():
     if a.ledger: warns += ["[장부] " + x for x in ledger_check(S, a.ledger)]
     for gk, g in S["grades"].items():
         data = json.dumps(to_web(S, g), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-        h = (tpl.replace("{{TITLE}}", f'{g["label"]} {S["seasonShort"]} 시간표')
-                .replace("{{H1}}", f'{S["season"]} {g["label"]} 시간표')
+        title = " ".join(x for x in (S["season"], S.get("kind", ""), g["label"], "시간표") if x)
+        h = (tpl.replace("{{TITLE}}", title)
+                .replace("{{H1}}", title)
                 .replace("{{LEAD}}", S["lead"])
                 .replace("/*__DATA__*/null", data))
         d = out / g["folder"]; d.mkdir(parents=True, exist_ok=True)
