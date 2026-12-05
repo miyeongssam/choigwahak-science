@@ -19,6 +19,8 @@ BASE_URL = "https://miyeongssam.github.io/choigwahak-science/"
 OFFICIAL_G3 = {"전자기와 양자", "화학 반응의 세계", "생물의 유전", "수능 통합과학"}
 SHORT_NAMES = {"물리", "화학", "생명", "물리학", "생명과학", "지구과학"}
 WD = "월화수목금토일"
+# 원장 12/5: 일부만 하는 것으로 읽히는 말 · 화살표 · AI 같은 기호 금지
+BAD_WORDS = ["거의 전부", "중간고사 범위 마무리", "→", "🔸", "✔"]
 
 def parse_date(s):
     return dt.date.fromisoformat(s)
@@ -69,6 +71,17 @@ def check(S):
                 warn.append(f"{name}: 예비고3는 정식 과목명으로(전자기와 양자 · 화학 반응의 세계 · 생물의 유전 · 수능 통합과학)")
             if not k.get("url"):
                 warn.append(f"[알림] {name}: url 없음 → 카드를 누르면 화면 안에서 강의계획서가 펼쳐짐")
+        pass
+    for pk, p in S["plans"].items():
+        for x in p.get("goals", []) + [p.get("head", "")]:
+            for bad in BAD_WORDS:
+                if bad in x: warn.append(f"계획 {pk}: 「{bad}」 쓰지 않음 → {x}")
+        if p.get("cols") and not p.get("head"):
+            warn.append(f"[알림] 계획 {pk}: 단기반은 맨 위 head에 「1기: 개강 ~ 종강 · 총 N회」")
+        if not p.get("cols") and p.get("goals") and not any("킬러 단원 집중" in x for x in p["goals"][:2]):
+            warn.append(f"[알림] 계획 {pk}: 첫 줄은 「1학기 중간 · 기말 킬러 단원 집중」 꼴")
+    for gk, g in S["grades"].items():
+        lab = g["label"]
         if g.get("layout") == "grid":
             seen = {}
             for k in g["classes"]:
@@ -112,7 +125,7 @@ def to_web(S, g):
     if g.get("layout") == "compact": grade["compact"] = True
     used = {k.get("plan") for k in g["classes"]}
     return {"colors": S["colors"], "plans": {p: v for p, v in S["plans"].items() if p in used},
-            "grade": grade, "kakao": S["kakao"], "minOpen": S["minOpen"]}
+            "grade": grade, "kakao": S["kakao"], "minOpen": S["minOpen"], "planTitle": S.get("planTitle", "수업 계획")}
 
 def kakao_text(S, g):
     url = BASE_URL + g["folder"] + "/"

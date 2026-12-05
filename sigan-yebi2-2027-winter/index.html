@@ -108,6 +108,7 @@ td .sm{display:none;font-size:12px;color:var(--sub);margin-top:2px}
 @media(max-width:380px){.cp .subj{font-size:15px}.cp .subj .op{font-size:11px}}
 .subj .op{flex-basis:100%;padding-left:0}
 @media(max-width:699px){.cp .card>.ban{font-size:13px}}
+.png .more,.png .kakao{display:none}
 </style>
 
 <div class="wrap">
@@ -122,48 +123,8 @@ td .sm{display:none;font-size:12px;color:var(--sub);margin-top:2px}
 
 <script>
 {
-const ONLY='g2';
-const C={phy:'#2F6BFF',chem:'#F76707',bio:'#2B8A3E',tong:'#7048E8'};
-const PLAN={
-phy:{books:['하이탑 물리학 1 · 2 · 3권','자체 교재: 학교 기출 · 모의고사 풀이'],pg:'하이탑 쪽',
- goals:['1등급을 가르는 역학 단원 집중','매주 테스트로 역학 킬러 반복','2월 말 중간고사 범위 마무리, 3월 학교 수업과 연결'],
- rows:[['특수 상대성 이론','3권 124~139','없음'],['빛과 물질의 이중성','3권 52~73','특수 상대성'],['돌림힘과 평형','1권 10~27','빛과 물질의 이중성'],['장력과 등가속도 운동','1권 31~47','돌림힘과 평형'],['빗면의 등가속도 운동','1권 28~47','장력과 등가속도 운동'],['역학적 에너지 보존','1권 82~99','빗면 운동'],['탄성 퍼텐셜 에너지','1권 82~99','역학적 에너지'],['열역학과 열효율','1권 100~129','역학 킬러'],['점전하와 전위차','2권 10~27','역학 킬러']]},
-tong:{books:['EBS 수능특강 · 수능완성 통합과학 (개별 구입)','기출 모의고사: 학평 · 모평 · 수능 (학원 제공)','자체 학습지 (매주 제공)'],cols:['단원','주제'],
- goals:['수능 통합과학 12주 완성, 1등급의 시작','통합과학 1 · 2 전 단원 1회전 + 3월 학평 대비','개념 강의 → 예시 문항 → 기출 · 심화 풀이 → 모의 테스트'],
- rows:[['[화학] 자연을 구성하는 원소','원소의 주기성, 화학 결합과 물질의 성질'],['[물리] 역학 시스템 (1)','중력장 내의 운동'],['[물리] 역학 시스템 (2)','운동량과 충격량, 물질의 전기적 성질과 활용'],['[지학] 원소의 생성 · 지구 시스템','우주 초기의 원소, 지구시스템의 구성 요소 · 상호작용, 지권의 변화'],['[생명] 생명 시스템','생명 시스템의 기본 단위, 물질대사와 효소, 세포 내 정보의 흐름'],['[화학] 화학 변화 (1)','산화와 환원, 산과 염기의 중화 반응'],['[물리] 에너지와 지속가능한 발전','태양 에너지의 생성과 전환, 발전, 에너지 효율과 신재생 에너지'],['[지학 · 생명] 진화와 생물다양성','지질 시대의 환경과 생물, 자연선택과 진화, 생물다양성과 보전'],['[화학 · 물리] 화학 변화 (2) · 과학의 기초','물질 변화에서 에너지 출입, 자연의 구성 물질, 기본량과 측정 · 신호와 디지털 정보'],['[생명 · 지학 · 공통] 환경과 미래 사회','생태계와 환경, 온실 효과 · 지구 환경 변화, 과학의 유용성 · 과학 윤리'],['3월 학평 대비 총정리','통합과학 1 · 2 총정리'],['3월 학평 대비','실전 모의고사 + 오답'],['3월 학평 분석','학평 오답 분석, 1회전 마무리']],
- after:'※ 모의평가 · 학력평가 일정에 따라 진도가 바뀔 수 있습니다.'},
-chem:{books:['하이탑 화학 1 · 2권','자체 교재: 학교 기출 · 모의고사 풀이'],pg:'하이탑 쪽',
- goals:['몰부터 탄탄하게','1등급을 가르는 양적 관계 · 중화 반응 집중','매주 테스트로 몰 · 양적 관계 킬러 반복','2월 말 화학 결합 · 분자 구조, 중간고사 범위와 연결'],
- rows:[['몰','1권 28~51','없음'],['화학 반응식과 양적 관계','1권 66~91','몰'],['양적 관계 킬러','1권 76~91','양적 관계'],['몰농도와 pH','2권 112~145','몰 · 양적 관계 킬러'],['중화 반응과 중화 적정','2권 160~187','몰 · 양적 관계 킬러'],['중화 반응 양적 관계 킬러','2권 160~177','몰 · 양적 관계 킬러'],['화학 결합','1권 106~125','몰 · 양적 관계 킬러'],['결합의 극성과 쌍극자 모멘트','1권 126~141','몰 · 양적 관계 킬러'],['분자의 구조와 극성','1권 156~195','몰 · 양적 관계 킬러']]},
-bio:{books:['하이탑 생명과학 2 · 3권','자체 교재: 학교 기출 · 모의고사 풀이'],pg:'하이탑 쪽',
- goals:['1학기 중간 · 기말 킬러 단원 먼저','학교 기출 · 모의고사까지 꼼꼼히 연습','매주 테스트로 킬러 반복','2월 말, 1학기 중간고사 범위와 연결'],
- rows:[['유전자와 염색체, 세포 분열','3권 10~25','없음'],['감수분열과 DNA 상대량 (1)','3권 26~37','세포 분열'],['감수분열과 DNA 상대량 (2)','3권 38~45','DNA 상대량'],['DNA 상대량 킬러','3권 46~57','DNA 상대량'],['뉴런과 흥분 전도','2권 10~31','DNA 상대량 킬러'],['흥분 전도 계산 심화','2권 22~31','흥분 전도'],['자율신경계와 항상성','2권 32~71','흥분 전도 계산'],['항원 항체 반응과 혈액형 판별','2권 114~131','DNA 상대량 · 흥분 전도 킬러']]},
-em:{books:['완자 전자기와 양자','자체 교재: 학교 기출 · 모의고사 풀이'],pg:'완자 쪽',
- goals:['등급을 가르는 어려운 단원 집중','학교 기출 · 모의고사까지 꼼꼼히 연습','매주 누적 테스트로 실력 다지기'],
- rows:[['로렌츠 힘','40~45','없음'],['전자기 유도','46~57','로렌츠 힘'],['저항 · 축전기 · 인덕터','58~67','전자기 유도'],['반도체 소자','68~77','축전기 · 인덕터'],['간섭과 회절','88~97','누적'],['광학 기기와 편광','98~113','누적'],['광전 효과와 양자','124~157','누적'],['전기장과 점전하','10~21','누적'],['점전하 킬러','10~21','누적']]},
-rx:{books:['완자 화학 반응의 세계','자체 교재: 학교 기출 · 모의고사 풀이'],pg:'완자 쪽',
- goals:['등급을 가르는 어려운 단원 집중','완충 용액은 논서술 · 대학 면접까지 대비','설 전후 탄소 화합물 · 고분자 정리','개학 2주 전 이온화 상수 집중, 3월 첫 수업과 연결'],
- rows:[['중화 적정','34~41','없음'],['염의 가수 분해','42~51','중화 적정'],['완충 용액','45~54','가수 분해'],['산화 환원과 산화수','64~76','누적'],['화학 전지','86~103','누적'],['전기 분해','104~116','누적'],['탄소 화합물과 작용기','126~138','누적'],['고분자와 중합 반응','148~168','누적'],['산 염기와 이온화 상수','10~18','누적'],['이온화 상수 계산','13~24','누적']]},
-gen:{books:['완자 생물의 유전','자체 교재: 학교 기출 · 모의고사 풀이'],pg:'완자 쪽',
- goals:['1월, 사람의 유전 집중: 가계도 · 비분리 킬러','2월, 유전 물질 · 유전자 발현 기초','매주 누적 테스트로 가계도 킬러 반복'],
- rows:[['멘델 유전과 쌍생아','10~13','없음'],['상염색체 유전','14~20','유전의 원리'],['성염색체 유전','14~18','상염색체 유전'],['가계도 분석 킬러','20~31','성염색체 유전'],['유전병과 비분리 킬러','32~44','누적 (가계도 킬러)'],['유전 물질과 DNA 복제','56~80','누적 (가계도 킬러)'],['전사와 번역','90~113','누적 (가계도 킬러)'],['유전자 발현 조절','124~137','누적 (가계도 킬러)'],['발생과 유전자 발현 조절','138~145','누적 (가계도 킬러)']]}
-};
-/* start: [y,m,d], n: 수업 횟수, off: 휴강 날짜 {'2-7':'설명'} */
-const G={
-g2:{days:['금','토','일'],cls:[
- {id:'phy-fri',row:'a',url:'https://app.choisci.com/course/go2-physics',day:'금',t:'12:00',end:'15:30',subj:'물리학',ban:'금요반',c:C.phy,p:'phy',start:[2027,1,1],n:9,lines:['12:00 수업 · 시험 포함 15:30 끝','3월부터 월 19:00로 이어집니다']},
- {id:'chem-fri',row:'c',url:'https://app.choisci.com/course/go2-chemistry',day:'금',t:'18:30',end:'22:00',subj:'화학',ban:'금요반',c:C.chem,p:'chem',start:[2027,1,1],n:9,lines:['18:30 테스트 · 19:00 수업']},
- {id:'chem-sat',row:'a',url:'https://app.choisci.com/course/go2-chemistry',day:'토',t:'12:00',end:'15:30',subj:'화학',ban:'토요반',c:C.chem,p:'chem',start:[2027,1,2],n:9,lines:['12:00 수업 · 시험 포함 15:30 끝','설 연휴(2/6)에도 정상 수업']},
- {id:'bio-sun',row:'b',url:'https://app.choisci.com/course/go2-biology',day:'일',t:'14:00',end:'17:30',subj:'생명과학',ban:'일요반',c:C.bio,p:'bio',start:[2027,1,3],n:8,off:{'2-7':'설 당일 휴강'}},
- {id:'phy-sun',row:'c',url:'https://app.choisci.com/course/go2-physics',day:'일',t:'18:00',end:'21:30',subj:'물리학',ban:'일요반',c:C.phy,p:'phy',start:[2027,1,3],n:9,swap:{'2-7':'설 당일 휴강 → 2/5(금) 금요반 수업 참여, 못 오면 원격 자습'}}
-],foot:['물리학 · 화학 · 생명과학 주 1회 수업','신청 8명 이상인 반만 개강합니다.'],ex:'예) 김OO / 여의도고 / 화학 금요반, 물리학 일요반'},
-g3:{compact:true,days:['월','목','금','토'],cls:[
- {id:'em-mon',row:'a',url:'https://app.choisci.com/course/go3-physics',day:'월',t:'15:15',end:'18:45',subj:'전자기와 양자',c:C.phy,p:'em',start:[2026,12,28],n:9},
- {id:'gen-thu',row:'a',url:'https://app.choisci.com/course/go3-biology',day:'목',t:'16:15',end:'19:45',subj:'생물의 유전',c:C.bio,p:'gen',start:[2026,12,31],n:9},
- {id:'tong-fri',row:'a',url:'https://app.choisci.com/course/go3-suneung',day:'금',t:'15:15',end:'18:45',subj:'수능 통합과학',ban:'3개월 완성반',c:C.tong,p:'tong',tag:'신설',start:[2027,1,1],n:13,lines:['3월 학평까지 13회']},
- {id:'rx-sat',row:'a',url:'https://app.choisci.com/course/go3-chemistry',day:'토',t:'18:00',end:'21:30',subj:'화학 반응의 세계',c:C.chem,p:'rx',start:[2026,12,26],n:10,lines:['7월부터 같은 시간에 수능 통합과학으로 이어집니다']}
-],foot:['신청 8명 이상인 반만 개강합니다.'],ex:'예) 김OO / 여의도여고 / 화학 반응의 세계, 수능 통합과학'}
-};
+const DATA={"colors":{"phy":"#2F6BFF","chem":"#F76707","bio":"#2B8A3E","tong":"#7048E8"},"plans":{"phy":{"books":["하이탑 물리학 1 · 2 · 3권","자체 교재: 학교 기출 · 모의고사 풀이"],"pg":"하이탑 쪽","goals":["1학기 중간 · 기말 킬러 단원 집중","역학 · 열역학부터 특수 상대성 · 빛과 물질의 이중성까지","매주 테스트로 킬러 반복, 3월 학교 수업과 연결"],"rows":[["특수 상대성 이론","3권 124~139","없음"],["빛과 물질의 이중성","3권 52~73","특수 상대성"],["돌림힘과 평형","1권 10~27","빛과 물질의 이중성"],["장력과 등가속도 운동","1권 31~47","돌림힘과 평형"],["빗면의 등가속도 운동","1권 28~47","장력과 등가속도 운동"],["역학적 에너지 보존","1권 82~99","빗면 운동"],["탄성 퍼텐셜 에너지","1권 82~99","역학적 에너지"],["열역학과 열효율","1권 100~129","역학 킬러"],["점전하와 전위차","2권 10~27","역학 킬러"]]},"chem":{"books":["하이탑 화학 1 · 2권","자체 교재: 학교 기출 · 모의고사 풀이"],"pg":"하이탑 쪽","goals":["몰(mole) 부터 탄탄하게","1학기 중간 · 기말 킬러 단원 집중","양적 관계 · 중화 반응부터 화학 결합 · 분자 구조까지","매주 테스트로 몰 · 양적 관계 킬러 반복"],"rows":[["몰","1권 28~51","없음"],["화학 반응식과 양적 관계","1권 66~91","몰"],["양적 관계 킬러","1권 76~91","양적 관계"],["몰농도와 pH","2권 112~145","몰 · 양적 관계 킬러"],["중화 반응과 중화 적정","2권 160~187","몰 · 양적 관계 킬러"],["중화 반응 양적 관계 킬러","2권 160~177","몰 · 양적 관계 킬러"],["화학 결합","1권 106~125","몰 · 양적 관계 킬러"],["결합의 극성과 쌍극자 모멘트","1권 126~141","몰 · 양적 관계 킬러"],["분자의 구조와 극성","1권 156~195","몰 · 양적 관계 킬러"]]},"bio":{"books":["하이탑 생명과학 2 · 3권","자체 교재: 학교 기출 · 모의고사 풀이"],"pg":"하이탑 쪽","goals":["1학기 중간 · 기말 킬러 단원 집중","DNA 상대량 · 흥분 전도부터 항상성 · 항원 항체까지","학교 기출 · 모의고사까지 꼼꼼히 연습","매주 테스트로 킬러 반복"],"rows":[["유전자와 염색체, 세포 분열","3권 10~25","없음"],["감수분열과 DNA 상대량 (1)","3권 26~37","세포 분열"],["감수분열과 DNA 상대량 (2)","3권 38~45","DNA 상대량"],["DNA 상대량 킬러","3권 46~57","DNA 상대량"],["뉴런과 흥분 전도","2권 10~31","DNA 상대량 킬러"],["흥분 전도 계산 심화","2권 22~31","흥분 전도"],["자율신경계와 항상성","2권 32~71","흥분 전도 계산"],["항원 항체 반응과 혈액형 판별","2권 114~131","DNA 상대량 · 흥분 전도 킬러"]]}},"grade":{"label":"예비고2","days":["금","토","일"],"cls":[{"id":"phy-fri","row":"a","day":"금","t":"12:00","end":"15:30","subj":"물리학","c":"#2F6BFF","start":[2027,1,1],"n":9,"url":"https://app.choisci.com/course/go2-physics","ban":"금요반","p":"phy","lines":["12:00 수업 · 시험 포함 15:30 끝","3월부터 월 19:00로 이어집니다"]},{"id":"chem-fri","row":"c","day":"금","t":"18:30","end":"22:00","subj":"화학","c":"#F76707","start":[2027,1,1],"n":9,"url":"https://app.choisci.com/course/go2-chemistry","ban":"금요반","p":"chem","lines":["18:30 테스트 · 19:00 수업"]},{"id":"chem-sat","row":"a","day":"토","t":"12:00","end":"15:30","subj":"화학","c":"#F76707","start":[2027,1,2],"n":9,"url":"https://app.choisci.com/course/go2-chemistry","ban":"토요반","p":"chem","lines":["12:00 수업 · 시험 포함 15:30 끝","설 연휴(2/6)에도 정상 수업"]},{"id":"bio-sun","row":"b","day":"일","t":"14:00","end":"17:30","subj":"생명과학","c":"#2B8A3E","start":[2027,1,3],"n":8,"url":"https://app.choisci.com/course/go2-biology","ban":"일요반","p":"bio","off":{"2-7":"설 당일 휴강"}},{"id":"phy-sun","row":"c","day":"일","t":"18:00","end":"21:30","subj":"물리학","c":"#2F6BFF","start":[2027,1,3],"n":9,"url":"https://app.choisci.com/course/go2-physics","ban":"일요반","p":"phy","swap":{"2-7":"설 당일 휴강 → 2/5(금) 금요반 수업 참여, 못 오면 원격 자습"}}],"foot":["물리학 · 화학 · 생명과학 주 1회 수업","신청 8명 이상인 반만 개강합니다."],"ex":"예) 김OO / 여의도고 / 화학 금요반, 물리학 일요반"},"kakao":"https://pf.kakao.com/_ximxdfG/chat","minOpen":8,"planTitle":"겨울방학 수업 계획"};
+const ONLY='g';const C=DATA.colors;const PLAN=DATA.plans;const G={g:DATA.grade};const LABEL=DATA.grade.label;
 const W='일월화수목금토';
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const md=d=>`${d.getMonth()+1}/${d.getDate()}`;
@@ -173,7 +134,7 @@ function dates(k){ /* 휴강(off)은 건너뛰고 n회, 대체(swap)는 그 날�
     if(k.off&&k.off[key]){d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+7);continue}
     out.push({d:new Date(d),swap:k.swap&&k.swap[key]});d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+7)}
   return out}
-let cur='g2';
+let cur='g';
 function render(g){
   cur=g;const D=G[g];
   
@@ -189,7 +150,7 @@ function render(g){
   if(!D.compact)rows.forEach(r=>D.days.forEach(day=>{const k=D.cls.find(x=>x.day===day&&x.row===r);h+=k?cell(k):'<div class="empty"></div>'}));
   grid.innerHTML=h;
   const f=document.getElementById('foot');
-  f.innerHTML=`<h3>수강 신청</h3><ul>${D.foot.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="line">카톡으로 「이름 / 학교 / 과목 · 반 / 학생 전화번호 / 학부모 전화번호」</div><div class="ex">${esc(D.ex)}</div><a class="kakao" href="https://pf.kakao.com/_ximxdfG/chat" target="_blank" rel="noopener">카톡으로 신청하기 ›</a>`;
+  f.innerHTML=`<h3>수강 신청</h3><ul>${D.foot.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="line">카톡으로 「이름 / 학교 / 과목 · 반 / 학생 전화번호 / 학부모 전화번호」</div><div class="ex">${esc(D.ex)}</div><a class="kakao" href="${DATA.kakao}" target="_blank" rel="noopener">카톡으로 신청하기 ›</a>`;
   grid.querySelectorAll('button.card').forEach(b=>b.onclick=()=>open(b.dataset.id));
 }
 const sheet=document.getElementById('sheet'),dim=document.getElementById('dim');
@@ -203,12 +164,12 @@ function open(id){
   const k=G[cur].cls.find(x=>x.id===id);if(!k)return;last=document.activeElement;
   const P=k.p?PLAN[k.p]:null,ds=k.start?dates(k):null;
   const period=ds?`${md(ds[0].d)}(${W[ds[0].d.getDay()]}) ~ ${md(ds[ds.length-1].d)}(${W[ds[ds.length-1].d.getDay()]}) · ${k.n}회`:'';
-  sheet.innerHTML=`<div class="grab"></div><div class="shead"><div><div class="subj" style="--c:${k.c};margin:0 0 4px"><span class="dot"></span><span class="ban">예비${cur==='g2'?'고2':'고3'}</span></div><h2>${esc(k.subj)}${k.ban&&!k.teacher?` ${esc(k.ban)}`:''}</h2></div><button class="x" aria-label="닫기">×</button></div>
-  <dl class="info"><dt>시간</dt><dd>${k.day}요일 ${k.t}~${k.end}</dd>${period?`<dt>기간</dt><dd>${period}</dd>`:''}${k.teacher?`<dt>선생님</dt><dd>${esc(k.teacher)}</dd>`:''}${(k.lines||[]).map(l=>`<dt></dt><dd style="font-weight:500">${esc(l)}</dd>`).join('')}${k.off?Object.values(k.off).map(v=>`<dt></dt><dd style="font-weight:500">2/7 ${esc(v)}</dd>`).join(''):''}</dl>
+  sheet.innerHTML=`<div class="grab"></div><div class="shead"><div><div class="subj" style="--c:${k.c};margin:0 0 4px"><span class="dot"></span><span class="ban">${esc(LABEL)}</span></div><h2>${esc(k.subj)}${k.ban&&!k.teacher?` ${esc(k.ban)}`:''}</h2></div><button class="x" aria-label="닫기">×</button></div>
+  <dl class="info"><dt>시간</dt><dd>${k.day}요일 ${k.t}~${k.end}</dd>${period?`<dt>기간</dt><dd>${period}</dd>`:''}${k.teacher?`<dt>선생님</dt><dd>${esc(k.teacher)}</dd>`:''}${(k.lines||[]).map(l=>`<dt></dt><dd style="font-weight:500">${esc(l)}</dd>`).join('')}${k.off?Object.entries(k.off).map(([d,v])=>`<dt></dt><dd style="font-weight:500">${d.replace('-','/')} ${esc(v)}</dd>`).join(''):''}</dl>
   ${P?`<div class="sec">수업 교재</div><div class="books">${P.books.map(b=>`<span class="book">${esc(b)}</span>`).join('')}</div>
-  <div class="sec">겨울방학 수업 계획</div><ul class="plan">${P.goals.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <div class="sec">${esc(DATA.planTitle||'수업 계획')}</div>${P.head?`<p style="font-weight:700;margin:0 0 6px">${esc(P.head)}</p>`:''}<ul class="plan">${P.goals.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
   <div class="sec">강의계획서</div>${tbl(k,P,ds)}`:''}
-  <p class="note">신청: 학원 카카오톡 채널 1:1 채팅 · 8명 이상 개강</p>`;
+  <p class="note">신청: 학원 카카오톡 채널 1:1 채팅 · ${DATA.minOpen}명 이상 개강</p>`;
   sheet.hidden=false;dim.hidden=false;document.body.style.overflow='hidden';
   sheet.querySelector('.x').onclick=close;sheet.querySelector('.x').focus();
 }

@@ -167,7 +167,7 @@ function open(id){
   sheet.innerHTML=`<div class="grab"></div><div class="shead"><div><div class="subj" style="--c:${k.c};margin:0 0 4px"><span class="dot"></span><span class="ban">${esc(LABEL)}</span></div><h2>${esc(k.subj)}${k.ban&&!k.teacher?` ${esc(k.ban)}`:''}</h2></div><button class="x" aria-label="닫기">×</button></div>
   <dl class="info"><dt>시간</dt><dd>${k.day}요일 ${k.t}~${k.end}</dd>${period?`<dt>기간</dt><dd>${period}</dd>`:''}${k.teacher?`<dt>선생님</dt><dd>${esc(k.teacher)}</dd>`:''}${(k.lines||[]).map(l=>`<dt></dt><dd style="font-weight:500">${esc(l)}</dd>`).join('')}${k.off?Object.entries(k.off).map(([d,v])=>`<dt></dt><dd style="font-weight:500">${d.replace('-','/')} ${esc(v)}</dd>`).join(''):''}</dl>
   ${P?`<div class="sec">수업 교재</div><div class="books">${P.books.map(b=>`<span class="book">${esc(b)}</span>`).join('')}</div>
-  <div class="sec">겨울방학 수업 계획</div><ul class="plan">${P.goals.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <div class="sec">${esc(DATA.planTitle||'수업 계획')}</div>${P.head?`<p style="font-weight:700;margin:0 0 6px">${esc(P.head)}</p>`:''}<ul class="plan">${P.goals.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
   <div class="sec">강의계획서</div>${tbl(k,P,ds)}`:''}
   <p class="note">신청: 학원 카카오톡 채널 1:1 채팅 · ${DATA.minOpen}명 이상 개강</p>`;
   sheet.hidden=false;dim.hidden=false;document.body.style.overflow='hidden';
