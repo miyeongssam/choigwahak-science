@@ -2,6 +2,7 @@
  "_읽는법": "이 파일 하나만 고치면 build.py가 학년별 웹 시간표(index.html)와 그림(PNG) · 카톡 문구를 만든다. 자세한 칸 설명은 README.md.",
  "season": "2027 겨울방학",
  "seasonShort": "겨울",
+ "kind": "특강",
  "minOpen": 8,
  "kakao": "https://pf.kakao.com/_ximxdfG/chat",
  "lead": "반을 누르면 학원 앱에서 강의계획서와 교재를 볼 수 있습니다.",
