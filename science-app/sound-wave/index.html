@@ -46,7 +46,7 @@ canvas{display:block;width:100%;background:var(--card);border-radius:12px;touch-
 <canvas id="cB" height="90"></canvas>
 <div id="st">-</div>
 <p class="cap">③ 변위 그래프 — 위 = 실제로 오른쪽, 아래 = 실제로 왼쪽</p>
-<canvas id="cC" height="200"></canvas>
+<canvas id="cC" height="170"></canvas>
 <div class="note">
 <b>간단 정리</b><br>
 · 그래프 위(+) → 실제 공기는 오른쪽으로 · 그래프 아래(−) → 실제 공기는 왼쪽으로<br>
@@ -96,8 +96,6 @@ function draw(){
  g.textAlign='left';g.fillText('Δx',L-30,16);g.fillText('0',L-14,y0+4);
  g.strokeStyle=C.t;g.lineWidth=2;g.beginPath();for(let x=0;x<=XMAX;x+=0.05){const yy=y0-dx(x)/A*ay;x?g.lineTo(X(x,w),yy):g.moveTo(X(x,w),yy)}g.stroke();g.lineWidth=1;
  g.fillStyle=C.red;g.beginPath();g.arc(X(sel,w),y0-dx(sel)/A*ay,6,0,7);g.fill();
- g.font='600 16px sans-serif';g.textAlign='center';for(let n=-3;n<4;n++){const xm=8*n+1+t*8,xs=xm+4;[[xm,'→밀←'],[xs,'←소→']].forEach(([x,s])=>{if(x>0.4&&x<XMAX-0.4){g.fillStyle=C.red;g.fillText(s,X(x,w),y0+44)}})}
- g.font='12px sans-serif';
  g.fillStyle=C.m;g.textAlign='right';g.fillText('파형이 +x로 이동 →',w-R,h-4);
  $('tt').textContent='t = '+(((t%1)+1)%1).toFixed(2)+' T';
  document.querySelectorAll('[data-x]').forEach(b=>b.classList.toggle('on',+b.dataset.x===sel));
