@@ -40,23 +40,22 @@ canvas{display:block;width:100%;background:var(--card);border-radius:12px;touch-
 <button data-x="1">x₀</button><button data-x="3">3x₀</button><button data-x="5">5x₀</button><button data-x="7">7x₀</button>
 <span class="lab">· 아래 그림을 눌러도 골라져요</span>
 </div>
-<p class="cap">① 공기 입자 여러 개 — 진하게 모인 곳이 밀한 곳, 성긴 곳이 소한 곳</p>
+<p class="cap">① 공기 입자 여러 개 — 모인 곳 = 밀, 성긴 곳 = 소</p>
 <canvas id="cA" height="200"></canvas>
-<p class="cap">② 빨간 입자 하나만 크게 — 제자리(점선) 둘레로 왼쪽 · 오른쪽 왕복만 해요</p>
+<p class="cap">② 빨간 입자 하나 — 제자리에서 왼쪽 · 오른쪽 왕복만</p>
 <canvas id="cB" height="90"></canvas>
 <div id="st">-</div>
-<p class="cap">③ 변위 Δx 그래프 — 위로 = 오른쪽(+x)으로 밀려남 (공기가 위로 솟는 게 아니에요)</p>
-<canvas id="cC" height="170"></canvas>
+<p class="cap">③ 변위 그래프 — 위 = 실제로 오른쪽, 아래 = 실제로 왼쪽</p>
+<canvas id="cC" height="200"></canvas>
 <div class="note">
-<b>꼭 기억</b><br>
-· 입자는 멀리 가지 않고 제자리 둘레에서 x 방향으로 왕복만 한다. 흘러가는 것은 밀 · 소 무늬(파동)이다.<br>
-· 밀한 곳 · 소한 곳의 중심 = 변위 0 = 입자가 가장 빠르다 (밀: +x 방향 / 소: −x 방향).<br>
-· 변위가 가장 큰 곳(그래프의 마루 · 골) = 입자가 잠깐 멈춘다. 밀도는 보통 → 밀한 곳이 아니다!<br>
-· 밀한 곳 찾기: 왼쪽 Δx(+) · 오른쪽 Δx(−) → 양쪽 입자가 모인다 → 밀.
+<b>간단 정리</b><br>
+· 그래프 위(+) → 실제 공기는 오른쪽으로 · 그래프 아래(−) → 실제 공기는 왼쪽으로<br>
+· 밀한 곳 · 소한 곳 = 그래프 변위 0 = <b>속력 최대</b><br>
+· 밀도 중간 = 그래프 변위 가장 큰 곳(마루 · 골) = <b>속력 거의 0</b>
 </div>
 </main>
 <script>
-const C={t:'#ececee',m:'#9a9aa2',b:'#3a3a40',red:'#f4978e',coral:'#f7c4a5',teal:'#9fdccf'};
+const C={t:'#ececee',m:'#9a9aa2',b:'#3a3a40',red:'#ff6b6b',coral:'#f7c4a5',teal:'#9fdccf'};
 const k=2*Math.PI/8,A=0.75,XMAX=10;
 let t=0,run=true,sel=1,last=null,spd=0.25;
 const $=id=>document.getElementById(id);
@@ -76,7 +75,7 @@ function draw(){
  g.fillStyle=C.red;for(let r=0;r<11;r++){g.beginPath();g.arc(X(sel+dx(sel),w),8+((r+.5)/11)*(h-26),3.3,0,7);g.fill()}
  g.font='500 15px sans-serif';g.textAlign='center';
  for(let n=-3;n<4;n++){const xm=8*n+1+t*8,xs=xm+4;
-  [[xm,'밀',C.coral],[xs,'소',C.teal]].forEach(([x,s,c])=>{if(x>0.2&&x<XMAX-0.2){g.fillStyle=c;g.fillText(s,X(x,w),h-2)}})}
+  [[xm,'→밀←'],[xs,'←소→']].forEach(([x,s])=>{if(x>0.4&&x<XMAX-0.4){g.fillStyle=C.red;g.fillText(s,X(x,w),h-2)}})}
  [g,w,h]=fit($('cB'));g.clearRect(0,0,w,h);const cx=w/2,sc=(w-120)/2/A*0.55;
  g.strokeStyle=C.b;g.beginPath();g.moveTo(cx-A*sc-20,48);g.lineTo(cx+A*sc+20,48);g.stroke();
  g.strokeStyle=C.red;g.setLineDash([3,3]);g.beginPath();g.moveTo(cx,16);g.lineTo(cx,70);g.stroke();g.setLineDash([]);
@@ -84,11 +83,11 @@ function draw(){
  const pxx=cx+dx(sel)*sc,v=vel(sel);g.fillStyle=C.red;g.beginPath();g.arc(pxx,48,9,0,7);g.fill();
  if(Math.abs(v)>0.08){const len=v*70,s=Math.sign(len);g.strokeStyle=C.red;g.lineWidth=3;g.beginPath();g.moveTo(pxx,30);g.lineTo(pxx+len,30);g.moveTo(pxx+len,30);g.lineTo(pxx+len-8*s,25);g.moveTo(pxx+len,30);g.lineTo(pxx+len-8*s,35);g.stroke();g.lineWidth=1}
  const sn=Math.sin(ph(sel)),cs=Math.cos(ph(sel));let msg;
- if(sn>0.92)msg='밀한 곳의 중심 — 변위 0, +x 방향으로 가장 빠르게 지나가는 중';
- else if(sn<-0.92)msg='소한 곳의 중심 — 변위 0, −x 방향으로 가장 빠르게 지나가는 중';
- else if(cs>0.92)msg='오른쪽 끝(변위 최대 · 그래프의 마루) — 잠깐 멈춤, 밀도는 보통';
- else if(cs<-0.92)msg='왼쪽 끝(변위 최소 · 그래프의 골) — 잠깐 멈춤, 밀도는 보통';
- else msg=(v>0?'+x 방향':'−x 방향')+'으로 움직이는 중 · 속력 '+Math.round(Math.abs(v)*100)+'%';
+ if(sn>0.92)msg='밀한 곳 — 변위 0 · 속력 최대 (오른쪽으로)';
+ else if(sn<-0.92)msg='소한 곳 — 변위 0 · 속력 최대 (왼쪽으로)';
+ else if(cs>0.92)msg='마루(오른쪽 끝) — 속력 거의 0 · 밀도 중간';
+ else if(cs<-0.92)msg='골(왼쪽 끝) — 속력 거의 0 · 밀도 중간';
+ else msg=(v>0?'오른쪽':'왼쪽')+'으로 움직이는 중';
  $('st').textContent='빨간 입자: '+msg;
  [g,w,h]=fit($('cC'));g.clearRect(0,0,w,h);const y0=h/2-8,ay=48;
  g.strokeStyle=C.b;g.beginPath();g.moveTo(L,y0);g.lineTo(w-R+8,y0);g.moveTo(L,10);g.lineTo(L,h-24);g.stroke();
@@ -97,6 +96,8 @@ function draw(){
  g.textAlign='left';g.fillText('Δx',L-30,16);g.fillText('0',L-14,y0+4);
  g.strokeStyle=C.t;g.lineWidth=2;g.beginPath();for(let x=0;x<=XMAX;x+=0.05){const yy=y0-dx(x)/A*ay;x?g.lineTo(X(x,w),yy):g.moveTo(X(x,w),yy)}g.stroke();g.lineWidth=1;
  g.fillStyle=C.red;g.beginPath();g.arc(X(sel,w),y0-dx(sel)/A*ay,6,0,7);g.fill();
+ g.font='600 16px sans-serif';g.textAlign='center';for(let n=-3;n<4;n++){const xm=8*n+1+t*8,xs=xm+4;[[xm,'→밀←'],[xs,'←소→']].forEach(([x,s])=>{if(x>0.4&&x<XMAX-0.4){g.fillStyle=C.red;g.fillText(s,X(x,w),y0+44)}})}
+ g.font='12px sans-serif';
  g.fillStyle=C.m;g.textAlign='right';g.fillText('파형이 +x로 이동 →',w-R,h-4);
  $('tt').textContent='t = '+(((t%1)+1)%1).toFixed(2)+' T';
  document.querySelectorAll('[data-x]').forEach(b=>b.classList.toggle('on',+b.dataset.x===sel));
