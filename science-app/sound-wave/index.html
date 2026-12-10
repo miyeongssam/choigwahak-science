@@ -45,13 +45,14 @@ canvas{display:block;width:100%;background:var(--card);border-radius:12px;touch-
 <p class="cap">② 빨간 입자 하나 — 제자리에서 왼쪽 · 오른쪽 왕복만</p>
 <canvas id="cB" height="90"></canvas>
 <div id="st">-</div>
-<p class="cap">③ 변위 그래프 — 위 = 실제로 오른쪽, 아래 = 실제로 왼쪽</p>
+<p class="cap">③ 변위 Δx 그래프 — 문제의 그림 (나)</p>
 <canvas id="cC" height="170"></canvas>
 <div class="note">
-<b>간단 정리</b><br>
-· 그래프 위(+) → 실제 공기는 오른쪽으로 · 그래프 아래(−) → 실제 공기는 왼쪽으로<br>
-· 밀한 곳 · 소한 곳 = 그래프 변위 0 = <b>속력 최대</b><br>
-· 밀도 중간 = 그래프 변위 가장 큰 곳(마루 · 골) = <b>속력 거의 0</b>
+<b>정리</b>
+<ul style="margin:6px 0 0;padding-left:20px">
+<li style="margin-bottom:10px">공기가 밀한 부분과 소한 부분은 공기 입자의 진동 속력이 최대인 지점이고, 그래프에서는 변위가 0인 지점이다.</li>
+<li>그래프의 마루와 골인 지점은 공기 입자의 진동 속력이 0이고, 공기의 밀한 부분도 소한 부분도 아닌 그 중간 지점이다.</li>
+</ul>
 </div>
 </main>
 <script>
@@ -83,10 +84,10 @@ function draw(){
  const pxx=cx+dx(sel)*sc,v=vel(sel);g.fillStyle=C.red;g.beginPath();g.arc(pxx,48,9,0,7);g.fill();
  if(Math.abs(v)>0.08){const len=v*70,s=Math.sign(len);g.strokeStyle=C.red;g.lineWidth=3;g.beginPath();g.moveTo(pxx,30);g.lineTo(pxx+len,30);g.moveTo(pxx+len,30);g.lineTo(pxx+len-8*s,25);g.moveTo(pxx+len,30);g.lineTo(pxx+len-8*s,35);g.stroke();g.lineWidth=1}
  const sn=Math.sin(ph(sel)),cs=Math.cos(ph(sel));let msg;
- if(sn>0.92)msg='밀한 곳 — 변위 0 · 속력 최대 (오른쪽으로)';
- else if(sn<-0.92)msg='소한 곳 — 변위 0 · 속력 최대 (왼쪽으로)';
- else if(cs>0.92)msg='마루(오른쪽 끝) — 속력 거의 0 · 밀도 중간';
- else if(cs<-0.92)msg='골(왼쪽 끝) — 속력 거의 0 · 밀도 중간';
+ if(sn>0.92)msg='밀한 부분 — 변위가 0이고, 진동 속력이 최대이다. (오른쪽으로 움직임)';
+ else if(sn<-0.92)msg='소한 부분 — 변위가 0이고, 진동 속력이 최대이다. (왼쪽으로 움직임)';
+ else if(cs>0.92)msg='마루 — 진동 속력이 0이고, 밀한 부분도 소한 부분도 아닌 중간 지점이다.';
+ else if(cs<-0.92)msg='골 — 진동 속력이 0이고, 밀한 부분도 소한 부분도 아닌 중간 지점이다.';
  else msg=(v>0?'오른쪽':'왼쪽')+'으로 움직이는 중';
  $('st').textContent='빨간 입자: '+msg;
  [g,w,h]=fit($('cC'));g.clearRect(0,0,w,h);const y0=h/2-8,ay=48;
