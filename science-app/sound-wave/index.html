@@ -18,7 +18,7 @@ main{max-width:760px;margin:0 auto;padding:14px 16px 40px}
 button{font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:10px;cursor:pointer;min-height:40px}
 button.on{border-color:var(--no);color:var(--no)}
 canvas{display:block;width:100%;background:var(--card);border-radius:12px;touch-action:manipulation}
-#st{font-size:15px;font-weight:600;padding:10px 12px;border-radius:10px;background:var(--card2);margin:6px 0 0}
+#st{min-height:3.4em;display:flex;align-items:center;font-size:15px;font-weight:600;padding:10px 12px;border-radius:10px;background:var(--card2);margin:6px 0 0}
 .note{font-size:14px;line-height:1.75;margin-top:18px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 .note b{color:var(--no)}
 </style>
@@ -62,7 +62,7 @@ let t=0,run=true,sel=1,last=null,spd=0.25;
 const $=id=>document.getElementById(id);
 const rnd=(()=>{let s=7;return()=>{s=(s*9301+49297)%233280;return s/233280}})();
 const P=[];for(let r=0;r<11;r++)for(let i=0;i<110;i++){P.push({x:-0.3+i*XMAX/105+(rnd()-.5)*0.06,y:(r+0.5)/11+(rnd()-.5)*0.04})}
-function fit(c){const w=c.clientWidth,h=+c.getAttribute('height');const d=devicePixelRatio||1;if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=h*d;c.style.height=h+'px'}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return [g,w,h]}
+function fit(c){if(!c.dataset.h)c.dataset.h=c.getAttribute('height');const w=c.clientWidth,h=+c.dataset.h;const d=devicePixelRatio||1;if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=h*d;c.style.height=h+'px'}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return [g,w,h]}
 const ph=x=>k*(x+1)-2*Math.PI*t;
 const dx=x=>A*Math.cos(ph(x)), vel=x=>Math.sin(ph(x));
 const L=40,R=20;
@@ -89,7 +89,7 @@ function draw(){
  else if(cs>0.92)msg='마루 — 진동 속력이 0이고, 밀한 부분도 소한 부분도 아닌 중간 지점이다.';
  else if(cs<-0.92)msg='골 — 진동 속력이 0이고, 밀한 부분도 소한 부분도 아닌 중간 지점이다.';
  else msg=(v>0?'오른쪽':'왼쪽')+'으로 움직이는 중';
- $('st').textContent='빨간 입자: '+msg;
+ $('st').textContent=run?'재생 중 — 멈춤을 누르면 빨간 입자의 지금 상태가 나와요.':'빨간 입자: '+msg;
  [g,w,h]=fit($('cC'));g.clearRect(0,0,w,h);const y0=h/2-8,ay=48;
  g.strokeStyle=C.b;g.beginPath();g.moveTo(L,y0);g.lineTo(w-R+8,y0);g.moveTo(L,10);g.lineTo(L,h-24);g.stroke();
  g.fillStyle=C.m;g.font='12px sans-serif';g.textAlign='center';
