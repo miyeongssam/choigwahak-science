@@ -468,22 +468,25 @@ const DATA = {
       { color:"int", name:"여의도여고반", sub:"통합과학 2학기 기말대비", plan:"/course/go1-yeouido-girls",
         book:"하이탑 통합과학2 · 교과서(미래엔) · 자체 학습지",
         rows:[ {cls:"일요반", time:"일 15:00 ~ 18:30", start:"10.11 개강", st:""} ]} ]}, // B-001
-    g2: { title:"고2 시간표", sub:"과학탐구 2학기 기말대비 — 학교 구분 없이 함께", note:"", subjects:[
-      { color:"phy", name:"물리학", sub:"역학과 에너지", plan:"/course/go2-physics", book:"완자 역학과 에너지 · 자체 학습지",
-        rows:[ {cls:"월요반", time:"월 15:15 ~ 18:45", start:"", st:"마감"} ]},           // B-004
-      { color:"chem", name:"화학", sub:"물질과 에너지", plan:"/course/go2-chemistry", book:"완자 물질과 에너지 · 자체 학습지",
-        rows:[ {cls:"금요반", time:"금 15:15 ~ 18:45", start:"", st:"마감"},              // B-005
-               {cls:"토요반", time:"토 18:00 ~ 21:30", start:"", st:"마감"} ]},           // B-006
-      { color:"bio", name:"생명과학", sub:"세포와 물질대사", plan:"/course/go2-biology", book:"완자 세포와 물질대사 · 자체 학습지",
-        rows:[ {cls:"목요반", time:"목 16:15 ~ 19:45", start:"", st:"마감"} ]} ]},        // B-007
-    g3: { title:"고3 시간표", sub:"2027 수능 통합과학 · 1학기 진로선택 내신", note:"", subjects:[
-      { color:"sat", name:"수능 통합과학", sub:"1월 개강", plan:"/course/go3-suneung",
+    g2: { title:"예비고2 시간표", sub:"2027 겨울방학 특강 · 고2 1학기 내신 — 학교 구분 없이 함께", note:"", subjects:[   // 2026-12-17 원장 「키오스크 예비고2 · 예비고3 걸로」
+      { color:"phy", name:"물리학", sub:"고2 1학기 물리학", plan:"/course/go2-physics", book:"하이탑 물리학 · 자체 학습지",
+        rows:[ {cls:"금요반", time:"금 12:00 ~ 15:30", start:"1.1 개강", st:"모집 중"},    // B-019
+               {cls:"일요반", time:"일 18:00 ~ 21:30", start:"1.3 개강", st:"모집 중"} ]}, // B-020
+      { color:"chem", name:"화학", sub:"고2 1학기 화학", plan:"/course/go2-chemistry", book:"하이탑 화학 · 자체 학습지",
+        rows:[ {cls:"금요반", time:"금 18:30 ~ 22:00", start:"1.1 개강", st:"모집 중"},    // B-021
+               {cls:"토요반", time:"토 12:00 ~ 15:30", start:"1.2 개강", st:"모집 중"} ]}, // B-022
+      { color:"bio", name:"생명과학", sub:"고2 1학기 생명과학", plan:"/course/go2-biology", book:"하이탑 생명과학 · 자체 학습지",
+        rows:[ {cls:"일요반", time:"일 14:00 ~ 17:30", start:"1.3 개강", st:"모집 중"} ]} ]}, // B-023
+    g3: { title:"예비고3 시간표", sub:"2027 겨울방학 특강 · 수능 통합과학 · 3학년 1학기 진로선택", note:"", subjects:[
+      { color:"sat", name:"수능 통합과학", sub:"연간 수능 대비", plan:"/course/go3-suneung",
         book:"EBS 수능특강 · 수능완성 통합과학 · 기출 모의고사 · 자체 학습지",
-        rows:[ {cls:"토요반", time:"토 18:00 ~ 21:30", start:"1.2 개강", st:""},          // B-011
-               {cls:"일요반", time:"일 15:00 ~ 18:30", start:"1.3 개강", st:""} ]},       // B-012
-      { color:"phy", name:"물리학", sub:"전자기와 양자 · 12월 25일 개강", plan:"", book:"완자 전자기와 양자", rows:[] },      // go3-physics(준비 중)
-      { color:"chem", name:"화학", sub:"화학 반응의 세계 · 12월 25일 개강", plan:"", book:"완자 화학 반응의 세계", rows:[] },  // go3-chemistry(준비 중)
-      { color:"bio", name:"생명과학", sub:"생물의 유전 · 12월 25일 개강", plan:"", book:"완자 생물의 유전", rows:[] } ]},     // go3-biology(준비 중)
+        rows:[ {cls:"금요반", time:"금 15:15 ~ 18:45", start:"1.1 개강", st:""} ]},  // B-011
+      { color:"phy", name:"물리학", sub:"전자기와 양자", plan:"/course/go3-physics", book:"완자 전자기와 양자 · 자체 학습지",
+        rows:[ {cls:"월요반", time:"월 15:15 ~ 18:45", start:"12.28 개강", st:""} ]}, // B-016
+      { color:"chem", name:"화학", sub:"화학 반응의 세계", plan:"/course/go3-chemistry", book:"완자 화학 반응의 세계 · 자체 학습지",
+        rows:[ {cls:"토요반", time:"토 18:00 ~ 21:30", start:"12.26 개강", st:""} ]}, // B-017
+      { color:"bio", name:"생명과학", sub:"생물의 유전", plan:"/course/go3-biology", book:"완자 생물의 유전 · 자체 학습지",
+        rows:[ {cls:"목요반", time:"목 16:15 ~ 19:45", start:"12.31 개강", st:""} ]} ]}, // B-018
     y1: { title:"예비고1 개강 안내", sub:"겨울방학 특강 — 진학 학교와 관계없이", note:"수강신청 마감 10월 31일(토)", subjects:[  // V-024
       { color:"int", name:"통합과학 특강", sub:"4개월<br>통합과학 1 · 2 전 과정", plan:"/course/yebigo1-science",
         book:"EBS 개념완성 통합과학 1 · 2",
@@ -544,8 +547,8 @@ const DATA = {
   // 첫 화면 카드 — 요일 · 날짜는 쓰지 않는다(해가 바뀌어도 그대로 쓰게 — 원장 10/26). 배지만 바꾼다
   cards: [
     { go:"g1",   c:"int",  icon:"cal",  title:"고1 시간표",  lines:["통합과학 1 · 2"], tags:[["남고1 마감","red"]] },
-    { go:"g2",   c:"phy",  icon:"cal",  title:"고2 시간표",  lines:["물리학 · 화학 · 생명과학"], tags:[["물화생 마감","red"]] },
-    { go:"g3",   c:"sat",  icon:"cal",  title:"고3 시간표",  lines:["수능 통합과학", "물리학 · 화학 · 생명과학"], tags:[["2027년 1월 개강","blue"]] },
+    { go:"g2",   c:"phy",  icon:"cal",  title:"예비고2 시간표",  lines:["물리학 · 화학 · 생명과학"], tags:[["1월 개강","blue"]] },
+    { go:"g3",   c:"sat",  icon:"cal",  title:"예비고3 시간표",  lines:["수능 통합과학", "물리학 · 화학 · 생명과학"], tags:[["12월 개강","blue"]] },
     { go:"fee",  c:"phy",  icon:"won",  title:"수강료 안내 및 수업 방식", lines:["한 달 4회 기준 · 과목당", "학습지 · 영상 · 테스트 · 클리닉"], tags:[] },
     { go:"talk", c:"bio",  icon:"chat", title:"상담 예약",   lines:["카카오톡 · 네이버 예약", "여기서 바로 신청"], tags:[] },
     { go:"y1",   c:"chem", icon:"cap",  title:"예비고1 개강", lines:["통합과학 특강", "물리 · 화학 특강"], tags:[["일요반 마감","red"],["10/31 마감","blue"]] }
