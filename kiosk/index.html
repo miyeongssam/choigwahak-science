@@ -487,7 +487,7 @@ const DATA = {
         rows:[ {cls:"토요반", time:"토 18:00 ~ 21:30", start:"12.26 개강", st:""} ]}, // B-017
       { color:"bio", name:"생명과학", sub:"생물의 유전", plan:"/course/go3-biology", book:"완자 생물의 유전 · 자체 학습지",
         rows:[ {cls:"목요반", time:"목 16:15 ~ 19:45", start:"12.31 개강", st:""} ]} ]}, // B-018
-    y1: { title:"예비고1 개강 안내", sub:"겨울방학 특강 — 진학 학교와 관계없이", note:"수강신청 마감 10월 31일(토)", subjects:[  // V-024
+    y1: { title:"예비고1 시간표", sub:"2027 겨울방학 특강 — 진학 학교와 관계없이", note:"", subjects:[
       { color:"int", name:"통합과학 특강", sub:"4개월<br>통합과학 1 · 2 전 과정", plan:"/course/yebigo1-science",
         book:"EBS 개념완성 통합과학 1 · 2",
         rows:[ {cls:"토요반", time:"토 15:00 ~ 18:30", start:"11.7 개강", st:"모집 중"},   // B-008
@@ -546,12 +546,11 @@ const DATA = {
   }/*/VOICE*/,
   // 첫 화면 카드 — 요일 · 날짜는 쓰지 않는다(해가 바뀌어도 그대로 쓰게 — 원장 10/26). 배지만 바꾼다
   cards: [
-    { go:"g1",   c:"int",  icon:"cal",  title:"고1 시간표",  lines:["통합과학 1 · 2"], tags:[["남고1 마감","red"]] },
+    { go:"y1",   c:"int",  icon:"cal",  title:"예비고1 시간표",  lines:["통합과학 특강", "물리 · 화학 특강"], tags:[["일요반 마감","red"],["토 · 월 모집 중","blue"]] },   // 2026-12-18 원장 「키오스크 바꿔」 — 끝난 고1 시간표 · 옛 예비고1 개강 카드 대신
     { go:"g2",   c:"phy",  icon:"cal",  title:"예비고2 시간표",  lines:["물리학 · 화학 · 생명과학"], tags:[["1월 개강","blue"]] },
     { go:"g3",   c:"sat",  icon:"cal",  title:"예비고3 시간표",  lines:["수능 통합과학", "물리학 · 화학 · 생명과학"], tags:[["12월 개강","blue"]] },
     { go:"fee",  c:"phy",  icon:"won",  title:"수강료 안내 및 수업 방식", lines:["한 달 4회 기준 · 과목당", "학습지 · 영상 · 테스트 · 클리닉"], tags:[] },
-    { go:"talk", c:"bio",  icon:"chat", title:"상담 예약",   lines:["카카오톡 · 네이버 예약", "여기서 바로 신청"], tags:[] },
-    { go:"y1",   c:"chem", icon:"cap",  title:"예비고1 개강", lines:["통합과학 특강", "물리 · 화학 특강"], tags:[["일요반 마감","red"],["10/31 마감","blue"]] }
+    { go:"talk", c:"bio",  icon:"chat", title:"상담 예약",   lines:["카카오톡 · 네이버 예약", "여기서 바로 신청"], tags:[] }
   ]
 };
 
