@@ -11,6 +11,17 @@
  "holidays": {"2027-02-07": "설 당일"},
  "colors": {"phy": "#2F6BFF", "chem": "#F76707", "bio": "#2B8A3E", "tong": "#7048E8"},
  "grades": {
+  "yebi1": {
+   "label": "예비고1", "folder": "sigan-yebi1-2027-winter", "layout": "compact",
+   "days": ["토", "일", "월"],
+   "classes": [
+    {"B": "B-008", "id": "tong-sat", "subj": "통합과학", "color": "tong", "day": "토", "t": "15:00", "end": "18:30", "start": "2026-11-07", "n": 16, "url": "https://app.choisci.com/course/yebigo1-science", "off": {"2027-02-06": "설 연휴 휴강"}},
+    {"B": "B-009", "id": "tong-sun", "subj": "통합과학", "ban": "마감", "color": "tong", "day": "일", "t": "12:00", "end": "15:30", "start": "2026-11-08", "n": 16, "url": "https://app.choisci.com/course/yebigo1-science", "off": {"2027-02-07": "설 연휴 휴강"}},
+    {"B": "B-010", "id": "physchem-mon", "subj": "물리 · 화학", "color": "phy", "day": "월", "t": "18:30", "end": "21:30", "start": "2026-11-09", "n": 14, "url": "https://app.choisci.com/course/yebigo1-physchem", "off": {"2026-12-14": "휴강", "2027-02-08": "설 연휴 휴강"}}
+   ],
+   "foot": ["통합과학 토요반 · 일요반, 물리 · 화학 특강 월요반", "일요반은 마감되었습니다."],
+   "example": "예) 김OO / 윤중중 / 통합과학 토요반"
+  },
   "yebi2": {
    "label": "예비고2",
    "folder": "sigan-yebi2-2027-winter",
