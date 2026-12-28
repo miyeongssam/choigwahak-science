@@ -116,7 +116,7 @@ def to_web(S, g):
         c = {"id": k.get("id") or f'{k.get("plan","x")}-{k["day"]}', "row": k.get("row", "a"), "day": k["day"],
              "t": k["t"], "end": k["end"], "subj": k["subj"], "c": S["colors"][k["color"]],
              "start": [y, m, d], "n": k["n"]}
-        for a, b in [("url", "url"), ("ban", "ban"), ("plan", "p"), ("tag", "tag"), ("teacher", "teacher"), ("lines", "lines")]:
+        for a, b in [("url", "url"), ("ban", "ban"), ("full", "full"), ("plan", "p"), ("tag", "tag"), ("teacher", "teacher"), ("lines", "lines")]:
             if k.get(a): c[b] = k[a]
         if k.get("off"): c["off"] = mdk(k["off"])
         if k.get("swap"): c["swap"] = mdk(k["swap"])

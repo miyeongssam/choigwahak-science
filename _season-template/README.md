@@ -27,7 +27,7 @@
 | `holidays` | 학원 휴강일. **설 · 추석 당일만**(신정 · 연휴 다른 날은 정상 수업) |
 | `colors` | 과목 점 색(phy 파랑 · chem 주황 · bio 초록 · tong 보라) |
 | `grades.<학년>` | `label` 예비고2 · `folder` 웹 주소 폴더(`sigan-<학년>-<연도>-<winter/summer/spring/fall>`) · `layout` grid(시간 줄 × 요일) 또는 compact(요일마다 한 반, 4요일이면 휴대폰 2×2) · `days` · `foot` 수강 신청 칸 줄 · `example` 카톡 신청 예 |
-| `classes[]` | `B` 반시간표 번호 · `subj` 과목(예비고3는 정식 이름) · `ban` 반 이름 · `color` · `day` · `row` grid에서 줄(a 낮 · b 오후 · c 저녁) · `t` `end` 24시간제 · `start` 개강일 · `n` 회차 · `plan` 강의계획 이름 · `url` 학원 앱 과정 페이지(없으면 화면 안에서 계획서가 펼쳐짐) · `lines` 계획서 창의 덧말 · `off` 휴강(건너뛰고 셈) · `swap` 대체(날짜는 세고 안내만) · `teacher` |
+| `classes[]` | `B` 반시간표 번호 · `subj` 과목(예비고3는 정식 이름) · `ban` 반 이름 · `full` true면 회차 자리에 「마감」 · `color` · `day` · `row` grid에서 줄(a 낮 · b 오후 · c 저녁) · `t` `end` 24시간제 · `start` 개강일 · `n` 회차 · `plan` 강의계획 이름 · `url` 학원 앱 과정 페이지(없으면 화면 안에서 계획서가 펼쳐짐) · `lines` 계획서 창의 덧말 · `off` 휴강(건너뛰고 셈) · `swap` 대체(날짜는 세고 안내만) · `teacher` |
 | `planTitle` | 계획서 창 소제목(「겨울방학 수업 계획」 · 「여름방학 수업 계획」) |
 | `plans.<이름>` | `books` 교재 · `pg` 쪽 머리말 · `head` 단기반 1기 줄 · `goals` 수업 계획(아래 문구 규칙) · `rows` [내용, 쪽, 테스트] — 날짜는 개강일과 회차로 저절로. 날짜 없는 계획은 `cols`로 머리 칸 이름을 준다 |
 
