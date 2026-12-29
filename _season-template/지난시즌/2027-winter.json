@@ -19,12 +19,12 @@
    "classes": [
     {"B": "B-019", "id": "phy-fri", "subj": "물리학", "ban": "금요반", "color": "phy", "day": "금", "row": "a", "t": "12:00", "end": "15:30", "start": "2027-01-01", "n": 9, "plan": "phy", "url": "https://app.choisci.com/course/go2-physics", "lines": ["12:00 수업 · 시험 포함 15:30 끝", "3월부터 월 19:00로 이어집니다"]},
     {"B": "B-021", "id": "chem-fri", "subj": "화학", "ban": "금요반", "color": "chem", "day": "금", "row": "c", "t": "18:30", "end": "22:00", "start": "2027-01-01", "n": 9, "plan": "chem", "url": "https://app.choisci.com/course/go2-chemistry", "lines": ["18:30 테스트 · 19:00 수업"]},
-    {"B": "B-022", "id": "chem-sat", "subj": "화학", "ban": "토요반", "color": "chem", "day": "토", "row": "a", "t": "12:00", "end": "15:30", "start": "2027-01-02", "n": 9, "plan": "chem", "url": "https://app.choisci.com/course/go2-chemistry", "lines": ["12:00 수업 · 시험 포함 15:30 끝", "설 연휴(2/6)에도 정상 수업"]},
-    {"B": "B-023", "id": "bio-sun", "subj": "생명과학", "ban": "일요반", "color": "bio", "day": "일", "row": "b", "t": "14:00", "end": "17:30", "start": "2027-01-03", "n": 8, "plan": "bio", "url": "https://app.choisci.com/course/go2-biology", "off": {"2027-02-07": "설 당일 휴강"}},
-    {"B": "B-020", "id": "phy-sun", "subj": "물리학", "ban": "일요반", "color": "phy", "day": "일", "row": "c", "t": "18:00", "end": "21:30", "start": "2027-01-03", "n": 9, "plan": "phy", "url": "https://app.choisci.com/course/go2-physics", "swap": {"2027-02-07": "설 당일 휴강 → 2/5(금) 금요반 수업 참여, 못 오면 원격 자습"}}
+    {"B": "B-022", "id": "chem-sat", "subj": "화학", "ban": "토요반", "full": true, "color": "chem", "day": "토", "row": "a", "t": "12:00", "end": "15:30", "start": "2027-01-02", "n": 9, "plan": "chem", "url": "https://app.choisci.com/course/go2-chemistry", "lines": ["12:00 수업 · 시험 포함 15:30 끝", "설 연휴(2/6)에도 정상 수업"]},
+    {"B": "B-023", "id": "bio-sun", "subj": "생명과학", "ban": "일요반", "full": true, "color": "bio", "day": "일", "row": "b", "t": "14:00", "end": "17:30", "start": "2027-01-03", "n": 8, "plan": "bio", "url": "https://app.choisci.com/course/go2-biology", "off": {"2027-02-07": "설 당일 휴강"}},
+    {"B": "B-020", "id": "phy-sun", "subj": "물리학", "ban": "일요반", "full": true, "color": "phy", "day": "일", "row": "c", "t": "18:00", "end": "21:30", "start": "2027-01-03", "n": 9, "plan": "phy", "url": "https://app.choisci.com/course/go2-physics", "swap": {"2027-02-07": "설 당일 휴강 → 2/5(금) 금요반 수업 참여, 못 오면 원격 자습"}}
    ],
-   "foot": ["물리학 · 화학 · 생명과학 주 1회 수업", "신청 8명 이상인 반만 개강합니다."],
-   "example": "예) 김OO / 여의도고 / 화학 금요반, 물리학 일요반"
+   "foot": ["물리학 · 화학 · 생명과학 주 1회 수업", "신청 8명 이상인 반만 개강합니다.", "화학 토요반, 생명과학 · 물리학 일요반은 마감되었습니다."],
+   "example": "예) 김OO / 여의도고 / 화학 금요반"
   },
   "yebi3": {
    "label": "예비고3",

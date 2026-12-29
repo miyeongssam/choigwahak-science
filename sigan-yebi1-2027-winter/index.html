@@ -108,6 +108,9 @@ td .sm{display:none;font-size:12px;color:var(--sub);margin-top:2px}
 @media(max-width:380px){.cp .subj{font-size:15px}.cp .subj .op{font-size:11px}}
 .subj .op{flex-basis:100%;padding-left:0}
 @media(max-width:699px){.cp .card>.ban{font-size:13px}}
+.full{flex:none;background:#E03131;color:#fff;font-size:14px;font-weight:800;line-height:1.2;padding:3px 9px;border-radius:999px;letter-spacing:0;margin-left:2px}
+.card.isfull{background:var(--soft)}.isfull .time,.isfull .nm,.isfull .op{color:var(--sub)}.isfull .dot{opacity:.5}
+@media(max-width:699px){.full{font-size:11.5px;padding:2px 6px;margin-left:0}}
 .png .more,.png .kakao{display:none}
 </style>
 
@@ -123,7 +126,7 @@ td .sm{display:none;font-size:12px;color:var(--sub);margin-top:2px}
 
 <script>
 {
-const DATA={"colors":{"phy":"#2F6BFF","chem":"#F76707","bio":"#2B8A3E","tong":"#7048E8"},"plans":{},"grade":{"label":"예비고1","days":["토","일","월"],"cls":[{"id":"tong-sat","row":"a","day":"토","t":"15:00","end":"18:30","subj":"통합과학","c":"#7048E8","start":[2026,11,7],"n":16,"url":"https://app.choisci.com/course/yebigo1-science","off":{"2-6":"설 연휴 휴강"}},{"id":"tong-sun","row":"a","day":"일","t":"12:00","end":"15:30","subj":"통합과학","c":"#7048E8","start":[2026,11,8],"n":16,"url":"https://app.choisci.com/course/yebigo1-science","ban":"마감","off":{"2-7":"설 연휴 휴강"}},{"id":"physchem-mon","row":"a","day":"월","t":"18:30","end":"21:30","subj":"물리 · 화학","c":"#2F6BFF","start":[2026,11,9],"n":14,"url":"https://app.choisci.com/course/yebigo1-physchem","off":{"12-14":"휴강","2-8":"설 연휴 휴강"}}],"foot":["통합과학 토요반 · 일요반, 물리 · 화학 특강 월요반","일요반은 마감되었습니다."],"ex":"예) 김OO / 윤중중 / 통합과학 토요반","compact":true},"kakao":"https://pf.kakao.com/_ximxdfG/chat","minOpen":8,"planTitle":"겨울방학 수업 계획"};
+const DATA={"colors":{"phy":"#2F6BFF","chem":"#F76707","bio":"#2B8A3E","tong":"#7048E8"},"plans":{},"grade":{"label":"예비고1","days":["토","일","월"],"cls":[{"id":"tong-sat","row":"a","day":"토","t":"15:00","end":"18:30","subj":"통합과학","c":"#7048E8","start":[2026,11,7],"n":16,"url":"https://app.choisci.com/course/yebigo1-science","off":{"2-6":"설 연휴 휴강"}},{"id":"tong-sun","row":"a","day":"일","t":"12:00","end":"15:30","subj":"통합과학","c":"#7048E8","start":[2026,11,8],"n":16,"url":"https://app.choisci.com/course/yebigo1-science","full":true,"off":{"2-7":"설 연휴 휴강"}},{"id":"physchem-mon","row":"a","day":"월","t":"18:30","end":"21:30","subj":"물리 · 화학","c":"#2F6BFF","start":[2026,11,9],"n":14,"url":"https://app.choisci.com/course/yebigo1-physchem","off":{"12-14":"휴강","2-8":"설 연휴 휴강"}}],"foot":["통합과학 토요반 · 일요반, 물리 · 화학 특강 월요반","일요반은 마감되었습니다."],"ex":"예) 김OO / 윤중중 / 통합과학 토요반","compact":true},"kakao":"https://pf.kakao.com/_ximxdfG/chat","minOpen":8,"planTitle":"겨울방학 수업 계획"};
 const ONLY='g';const C=DATA.colors;const PLAN=DATA.plans;const G={g:DATA.grade};const LABEL=DATA.grade.label;
 const W='일월화수목금토';
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -144,7 +147,7 @@ function render(g){
   const cell=k=>{const ds=k.start?dates(k):null;
     const tg=k.url?`a class="card" href="${k.url}" target="_blank" rel="noopener"`:`button class="card" data-id="${k.id}"`;
     const op=ds?`<small class="op">${md(ds[0].d)} 개강${D.compact&&k.ban?` · ${esc(k.ban)}`:k.n?` · ${k.n}회`:''}</small>`:'';
-    return `<${tg} style="--c:${k.c}"><div class="subj"><span class="dot"></span><span class="nm">${esc(k.subj)}</span>${op}</div><div class="time">${k.t}<small>~${k.end}</small></div>${D.compact?`<div class="ban">${k.day}요반</div>`:k.ban&&!k.teacher?`<div class="ban">${esc(k.ban)}</div>`:''}<span class="more">강의계획서 ›</span></${k.url?'a':'button'}>`};
+    return `<${tg.replace('class="card"',k.full?'class="card isfull"':'class="card"')} style="--c:${k.c}"><div class="subj"><span class="dot"></span><span class="nm">${esc(k.subj)}</span>${k.full?'<b class="full">마감</b>':''}${op}</div><div class="time">${k.t}<small>~${k.end}</small></div>${D.compact?`<div class="ban">${k.day}요반</div>`:k.ban&&!k.teacher?`<div class="ban">${esc(k.ban)}</div>`:''}<span class="more">강의계획서 ›</span></${k.url?'a':'button'}>`};
   let h=D.days.map(d=>`<div class="dh"><b>${d}</b></div>`).join('');
   if(D.compact){h=D.days.map(day=>{const k=D.cls.find(x=>x.day===day);return `<div class="slot"><div class="dh"><b>${day}</b></div>${k?cell(k):'<div class="empty"></div>'}</div>`}).join('');grid.innerHTML=h;rows.length=0}
   if(!D.compact)rows.forEach(r=>D.days.forEach(day=>{const k=D.cls.find(x=>x.day===day&&x.row===r);h+=k?cell(k):'<div class="empty"></div>'}));
