@@ -9,6 +9,7 @@
 
 나오는 것 (out/ 아래)
   <folder>/index.html     → 레포 choigwahak-science 맨 위에 그대로 복사하면 웹 주소가 됨
+  sigan/index.html        → 1년 내내 같은 주소(학년 탭). 콜브릿지 문자가 이 주소를 쓰니 시간표를 고칠 때마다 함께 복사
   그림/<학년>_PC.png · <학년>_휴대폰.png   → 카톡 · 블로그에 붙일 그림
   카톡문구_<학년>.txt     → 학부모 안내 카톡 초안(짧게: 한두 줄 + 링크 + 마감)
 """
@@ -142,6 +143,32 @@ await p.goto('file://'+src);await p.evaluate(()=>document.body.classList.add('pn
 await p.waitForTimeout(800);await p.screenshot({path:out,fullPage:true});await b.close();})();
 """
 
+FIXED = "sigan"  # 1년 내내 같은 주소(콜브릿지 문자에 들어 있음, D-1033) — 이름을 바꾸지 않는다
+
+def all_page(S, tpl):
+    """모든 학년을 한 쪽에 담은 고정 주소 페이지: 학년 탭을 누르면 그 자리에서 시간표가 바뀐다."""
+    def sub(h, a, b):
+        assert h.count(a) == 1, f"template.html이 바뀌어 고정 페이지를 못 만듦: {a[:50]}"
+        return h.replace(a, b)
+    grades = list(S["grades"].values())
+    data = json.dumps([to_web(S, g) for g in grades], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    h1 = " ".join(x for x in (S["season"], S.get("kind", ""), "시간표") if x)
+    tabs = "".join(f'<button class="tab" role="tab">{g["label"]}</button>' for g in grades)
+    h = tpl.replace("{{TITLE}}", "최과학 학년별 시간표")
+    h = sub(h, "{{H1}}", h1)
+    h = sub(h, '<p class="lead">{{LEAD}}</p>', f'<div class="tabs" role="tablist" aria-label="학년">{tabs}</div>')
+    h = sub(h, "</style>\n\n<div class=\"wrap\">",
+            "h1{margin-bottom:18px}.tabs{flex-wrap:wrap}\n@media(max-width:699px){.tab{padding:9px 16px}}\n</style>\n\n<div class=\"wrap\">")
+    h = sub(h, "const DATA=/*__DATA__*/null;", f"const ALL={data};let DATA=ALL[0];")
+    h = sub(h, "const PLAN=DATA.plans;", "let PLAN=DATA.plans;")
+    h = sub(h, "const LABEL=DATA.grade.label;", "let LABEL=DATA.grade.label;")
+    h = sub(h, "\nrender(ONLY);", """
+const tabs=[...document.querySelectorAll('.tab')];
+function pick(i){DATA=ALL[i];PLAN=DATA.plans;G.g=DATA.grade;LABEL=DATA.grade.label;tabs.forEach((t,j)=>t.setAttribute('aria-selected',j===i));render(ONLY);history.replaceState(null,'','#'+(i+1))}
+tabs.forEach((t,i)=>t.onclick=()=>pick(i));
+pick(Math.min(ALL.length,Math.max(1,parseInt(location.hash.slice(1))||1))-1);""")
+    return h
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("season", nargs="?", default=str(HERE / "season.json"))
@@ -173,6 +200,9 @@ def main():
                 subprocess.run(["node", str(js), str((d / "index.html").resolve()), str(png), str(w)], check=True)
                 print(f"그림 {png}")
             js.unlink()
+    d = out / FIXED; d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(all_page(S, tpl), encoding="utf-8")
+    print(f'웹  {d / "index.html"} (고정 주소)')
     print("\n점검:" if warns else "\n점검: 이상 없음")
     for w in warns: print(" -", w)
 
