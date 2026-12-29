@@ -32,10 +32,10 @@
    "layout": "compact",
    "days": ["월", "목", "금", "토"],
    "classes": [
-    {"B": "B-016", "id": "em-mon", "subj": "전자기와 양자", "color": "phy", "day": "월", "row": "a", "t": "15:15", "end": "18:45", "start": "2026-12-28", "n": 9, "plan": "em", "url": "https://app.choisci.com/course/go3-physics"},
+    {"B": "B-016", "id": "em-mon", "subj": "전자기와 양자", "color": "phy", "day": "월", "row": "a", "t": "14:00", "end": "17:30", "start": "2026-12-28", "n": 9, "plan": "em", "url": "https://app.choisci.com/course/go3-physics"},
     {"B": "B-018", "id": "gen-thu", "subj": "생물의 유전", "color": "bio", "day": "목", "row": "a", "t": "16:15", "end": "19:45", "start": "2026-12-31", "n": 9, "plan": "gen", "url": "https://app.choisci.com/course/go3-biology"},
     {"B": "B-011", "id": "tong-fri", "subj": "수능 통합과학", "ban": "3개월 완성반", "color": "tong", "day": "금", "row": "a", "t": "15:15", "end": "18:45", "start": "2027-01-01", "n": 13, "plan": "tong", "url": "https://app.choisci.com/course/go3-suneung", "tag": "신설", "lines": ["3월 학평까지 13회"]},
-    {"B": "B-017", "id": "rx-sat", "subj": "화학 반응의 세계", "color": "chem", "day": "토", "row": "a", "t": "18:00", "end": "21:30", "start": "2026-12-26", "n": 10, "plan": "rx", "url": "https://app.choisci.com/course/go3-chemistry", "lines": ["7월부터 같은 시간에 수능 통합과학으로 이어집니다"]}
+    {"B": "B-017", "id": "rx-sat", "subj": "화학 반응의 세계", "color": "chem", "day": "토", "row": "a", "t": "18:00", "end": "21:30", "start": "2027-01-02", "n": 9, "plan": "rx", "url": "https://app.choisci.com/course/go3-chemistry", "lines": ["7월부터 같은 시간에 수능 통합과학으로 이어집니다"]}
    ],
    "foot": ["신청 8명 이상인 반만 개강합니다."],
    "example": "예) 김OO / 여의도여고 / 화학 반응의 세계, 수능 통합과학"
@@ -132,8 +132,7 @@
    "pg": "완자 쪽",
    "goals": ["1학기 중간 · 기말 킬러 단원 집중", "중화 적정 · 산화 환원 · 전지부터 탄소 화합물 · 고분자까지", "완충 용액은 논서술 · 대학 면접까지 대비", "개학 2주 전 이온화 상수, 3월 첫 수업과 연결"],
    "rows": [
-    ["중화 적정", "34~41", "없음"],
-    ["염의 가수 분해", "42~51", "중화 적정"],
+    ["염의 가수 분해", "42~51", "없음"],
     ["완충 용액", "45~54", "가수 분해"],
     ["산화 환원과 산화수", "64~76", "누적"],
     ["화학 전지", "86~103", "누적"],
