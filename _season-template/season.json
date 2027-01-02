@@ -44,7 +44,7 @@
    "classes": [
     {"B": "B-016", "id": "em-mon", "subj": "전자기와 양자", "color": "phy", "day": "월", "row": "a", "t": "14:00", "end": "17:30", "start": "2026-12-28", "n": 9, "plan": "em", "url": "https://app.choisci.com/course/go3-physics"},
     {"B": "B-018", "id": "gen-fri", "subj": "생물의 유전", "color": "bio", "day": "금", "row": "a", "t": "15:15", "end": "18:45", "start": "2027-01-01", "n": 9, "plan": "gen", "url": "https://app.choisci.com/course/go3-biology"},
-    {"B": "B-017", "id": "rx-sat", "subj": "화학 반응의 세계", "color": "chem", "day": "토", "row": "a", "t": "18:00", "end": "21:30", "start": "2027-01-02", "n": 9, "plan": "rx", "url": "https://app.choisci.com/course/go3-chemistry", "lines": ["7월부터 같은 시간에 수능 통합과학으로 이어집니다"]}
+    {"B": "B-017", "id": "rx-sat", "subj": "화학 반응의 세계", "color": "chem", "day": "토", "row": "a", "t": "18:30", "end": "22:00", "start": "2027-01-02", "n": 9, "plan": "rx", "url": "https://app.choisci.com/course/go3-chemistry", "lines": ["7월부터 같은 시간에 수능 통합과학으로 이어집니다"]}
    ],
    "foot": ["신청 8명 이상인 반만 개강합니다."],
    "example": "예) 김OO / 여의도여고 / 화학 반응의 세계, 생물의 유전"
